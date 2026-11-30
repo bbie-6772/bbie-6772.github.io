@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 154" width="100%" font-family="Pretendard, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">상태와 배송 메모 입력칸을 연결하는 두 방향</title>
+  <rect width="560" height="154" rx="12" fill="#f7f9fb"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3d6fa8"/>
+    </marker>
+  </defs>
+  <rect x="16" y="31" width="140" height="92" rx="10" fill="#e6f1fb" stroke="#8fb0d4"/>
+  <rect x="404" y="31" width="140" height="92" rx="10" fill="#fff" stroke="#d5dde6"/>
+  <g fill="#1d3a5c" text-anchor="middle">
+    <text x="86" y="68" font-size="23" font-weight="650">메모 상태</text>
+    <text x="86" y="98" font-size="23" font-family="Consolas, monospace">memo</text>
+    <text x="474" y="68" font-size="23" font-weight="650">입력칸</text>
+    <text x="474" y="98" font-size="22">배송 메모</text>
+  </g>
+
+  <g fill="none" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M 167 59 H 393"/>
+    <path d="M 393 96 H 167"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="22" font-weight="600" fill="#245b93" text-anchor="middle">
+    <text x="280" y="47">:value</text>
+    <text x="280" y="124">@input</text>
+  </g>
+</svg>

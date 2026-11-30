@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 183" width="100%" font-family="Pretendard, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">포장 완료 항목을 걸러도 남은 상품의 ID가 유지된다</title>
+  <rect width="560" height="183" rx="12" fill="#f7f9fb"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3d6fa8"/>
+    </marker>
+  </defs>
+  <g font-size="22" font-weight="650" fill="#1d3a5c">
+    <text x="16" y="39">원본 목록</text>
+    <text x="338" y="39">포장할 상품</text>
+  </g>
+  <rect x="16" y="52" width="206" height="46" rx="8" fill="#fff" stroke="#d5dde6"/>
+  <rect x="16" y="108" width="206" height="46" rx="8" fill="#e6f1fb" stroke="#8fb0d4"/>
+  <rect x="338" y="108" width="206" height="46" rx="8" fill="#e6f1fb" stroke="#8fb0d4"/>
+  <g font-family="Consolas, monospace" font-size="21" font-weight="600">
+    <text x="28" y="82" fill="#45627d">101</text>
+    <text x="28" y="138" fill="#245b93">102</text>
+    <text x="350" y="138" fill="#245b93">102</text>
+  </g>
+  <g font-size="22" fill="#1d3a5c">
+    <text x="80" y="82">노트</text>
+    <text x="80" y="138">펜</text>
+    <text x="402" y="138">펜</text>
+  </g>
+  <text x="208" y="82" font-size="19" fill="#45627d" text-anchor="end">포장 완료</text>
+  <text x="530" y="138" font-family="Consolas, monospace" font-size="20" fill="#245b93" text-anchor="end">key</text>
+  <text x="280" y="115" font-family="Consolas, monospace" font-size="20" font-weight="600" fill="#245b93" text-anchor="middle">filter()</text>
+  <path d="M 236 132 H 324" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#arrow)"/>
+</svg>

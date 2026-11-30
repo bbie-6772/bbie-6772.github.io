@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 182" width="100%" font-family="Pretendard, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">더하기 버튼을 한 번 누르기 전과 누른 뒤</title>
+  <rect width="560" height="182" rx="12" fill="#f7f9fb"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3d6fa8"/>
+    </marker>
+  </defs>
+  <rect x="16" y="16" width="206" height="150" rx="10" fill="#fff" stroke="#d5dde6"/>
+  <rect x="338" y="16" width="206" height="150" rx="10" fill="#fff" stroke="#8fb0d4"/>
+  <g font-size="23" font-weight="650" fill="#1d3a5c">
+    <text x="32" y="47">클릭 전</text>
+    <text x="354" y="47">클릭 후</text>
+  </g>
+  <g fill="#eaf0f5">
+    <rect x="32" y="59" width="174" height="1"/>
+    <rect x="354" y="59" width="174" height="1"/>
+  </g>
+
+  <g font-size="20" fill="#45627d">
+    <text x="32" y="87">수량</text>
+    <text x="32" y="117">합계</text>
+    <text x="354" y="87">수량</text>
+    <text x="354" y="117">합계</text>
+  </g>
+  <g font-size="21" font-weight="650" fill="#1d3a5c" text-anchor="end">
+    <text x="206" y="87">1개</text>
+    <text x="206" y="117">3,500원</text>
+  </g>
+  <g font-size="21" font-weight="650" fill="#245b93" text-anchor="end">
+    <text x="528" y="87">2개</text>
+    <text x="528" y="117">7,000원</text>
+  </g>
+
+  <rect x="32" y="128" width="174" height="26" rx="5" fill="#edf0f3"/>
+  <rect x="354" y="128" width="174" height="26" rx="5" fill="#e6f1fb"/>
+  <g font-size="19" text-anchor="middle">
+    <text x="119" y="148" fill="#45627d">− 버튼 잠김</text>
+    <text x="441" y="148" fill="#245b93">− 버튼 누를 수 있음</text>
+    <text x="280" y="87" fill="#245b93" font-weight="650">+ 클릭</text>
+  </g>
+  <path d="M 238 103 H 322" stroke="#3d6fa8" stroke-width="2.5" marker-end="url(#arrow)"/>
+</svg>

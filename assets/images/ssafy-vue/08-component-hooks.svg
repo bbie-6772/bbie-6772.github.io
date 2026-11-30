@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 167" width="100%" font-family="Pretendard, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">컴포넌트 생명주기 훅의 호출 시점</title>
+  <rect width="560" height="167" rx="12" fill="#f7f9fb"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3d6fa8"/>
+    </marker>
+  </defs>
+  <path d="M 43 48 H 515" fill="none" stroke="#8fb0d4" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g fill="#3d6fa8" stroke="#fff" stroke-width="3">
+    <circle cx="95" cy="48" r="8"/>
+    <circle cx="280" cy="48" r="8"/>
+    <circle cx="465" cy="48" r="8"/>
+  </g>
+  <g fill="none" stroke="#8fb0d4" stroke-width="1.5">
+    <path d="M 95 56 V 73 M 280 56 V 73 M 465 56 V 73"/>
+  </g>
+  <g fill="#fff" stroke="#d5dde6">
+    <rect x="16" y="73" width="158" height="71" rx="8"/>
+    <rect x="201" y="73" width="158" height="71" rx="8"/>
+    <rect x="386" y="73" width="158" height="71" rx="8"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="22" font-weight="650" fill="#245b93" text-anchor="middle">
+    <text x="95" y="103">onMounted</text>
+    <text x="280" y="103">onUpdated</text>
+    <text x="465" y="103">onUnmounted</text>
+  </g>
+  <g font-size="21" fill="#1d3a5c" text-anchor="middle">
+    <text x="95" y="130">첫 화면 표시 후</text>
+    <text x="280" y="130">화면 갱신 후</text>
+    <text x="465" y="130">컴포넌트 제거 후</text>
+  </g>
+</svg>

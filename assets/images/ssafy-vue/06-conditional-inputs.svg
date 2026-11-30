@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 226" width="100%" font-family="Pretendard, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">메모 칸을 닫았다가 다시 열 때 v-if와 v-show의 동작</title>
+  <rect width="560" height="226" rx="12" fill="#f7f9fb"/>
+
+  <g font-size="21" font-weight="650" fill="#45627d" text-anchor="middle">
+    <text x="158" y="39">닫기 전</text>
+    <text x="312" y="39">닫힌 동안</text>
+    <text x="466" y="39">다시 열기</text>
+  </g>
+
+  <g fill="#fff" stroke="#d5dde6">
+    <rect x="91" y="53" width="134" height="61" rx="8"/>
+    <rect x="399" y="53" width="134" height="61" rx="8"/>
+    <rect x="91" y="139" width="134" height="61" rx="8"/>
+  </g>
+  <rect x="245" y="53" width="134" height="61" rx="8" fill="#fbf0ef" stroke="#b86a6a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g fill="#e7f3ef" stroke="#81b6a8">
+    <rect x="245" y="139" width="134" height="61" rx="8"/>
+    <rect x="399" y="139" width="134" height="61" rx="8"/>
+  </g>
+
+  <g font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#1d3a5c" text-anchor="middle">
+    <text x="48" y="91">v-if</text>
+    <text x="48" y="177">v-show</text>
+  </g>
+  <g font-size="22" fill="#1d3a5c" text-anchor="middle">
+    <text x="158" y="91">문 앞</text>
+    <text x="312" y="91" fill="#944545">DOM 없음</text>
+    <text x="466" y="91" fill="#45627d">빈 입력칸</text>
+    <text x="158" y="177">문 앞</text>
+    <text x="312" y="166" fill="#126c5a">DOM에 남음</text>
+    <text x="312" y="188" fill="#45627d" font-size="18">화면에서 숨김</text>
+    <text x="466" y="177" fill="#126c5a" font-weight="700">문 앞</text>
+  </g>
+  <g fill="none" stroke="#6b7f95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 233 79 L 237 84 L 233 89 M 387 79 L 391 84 L 387 89"/>
+    <path d="M 233 165 L 237 170 L 233 175 M 387 165 L 391 170 L 387 175"/>
+  </g>
+</svg>
