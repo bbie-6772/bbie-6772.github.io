@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="100%" role="img" aria-labelledby="title" font-family="Pretendard, Malgun Gothic, Segoe UI, sans-serif">
+  <title id="title">경기 종료를 누가 확정하는지, 합의한 구조와 지금 코드의 차이</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#205c91"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="600" height="250" rx="9" fill="#f6f9fc"/>
+
+  <!-- 합의 -->
+  <text x="20" y="72" font-size="15" font-weight="700" fill="#205c91">합의</text>
+  <rect x="80" y="30" width="140" height="72" rx="8" fill="white" stroke="#d0dce7"/>
+  <text x="150" y="60" font-size="17" font-weight="700" fill="#182e45" text-anchor="middle">전투</text>
+  <text x="150" y="85" font-size="14" fill="#496479" text-anchor="middle">승패 계산</text>
+  <rect x="260" y="30" width="140" height="72" rx="8" fill="#e7f1fb" stroke="#9bbbd7"/>
+  <text x="330" y="60" font-size="17" font-weight="700" fill="#182e45" text-anchor="middle">경기 진행</text>
+  <text x="330" y="85" font-size="14" fill="#205c91" text-anchor="middle">종료 확정</text>
+  <rect x="440" y="30" width="140" height="72" rx="8" fill="white" stroke="#d0dce7"/>
+  <text x="510" y="60" font-size="17" font-weight="700" fill="#182e45" text-anchor="middle">클라이언트</text>
+  <text x="510" y="85" font-size="14" fill="#496479" text-anchor="middle">결과 표시</text>
+  <path d="M 224 66 H 254" stroke="#205c91" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 404 66 H 434" stroke="#205c91" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="20" y1="125" x2="580" y2="125" stroke="#dfe7ee" stroke-dasharray="4 4"/>
+
+  <!-- 지금 코드 -->
+  <text x="20" y="180" font-size="15" font-weight="700" fill="#a0541d">지금</text>
+  <text x="20" y="200" font-size="15" font-weight="700" fill="#a0541d">코드</text>
+  <rect x="80" y="148" width="320" height="72" rx="8" fill="#fdf3ea" stroke="#e8c9ad"/>
+  <text x="240" y="178" font-size="16" font-weight="700" fill="#182e45" text-anchor="middle">MatchController.Step()</text>
+  <text x="240" y="203" font-size="14" fill="#a0541d" text-anchor="middle">승패 계산 + 종료 전환을 한 번에</text>
+  <rect x="440" y="148" width="140" height="72" rx="8" fill="white" stroke="#d0dce7"/>
+  <text x="510" y="178" font-size="17" font-weight="700" fill="#182e45" text-anchor="middle">클라이언트</text>
+  <text x="510" y="203" font-size="14" fill="#496479" text-anchor="middle">결과 표시</text>
+  <path d="M 404 184 H 434" stroke="#205c91" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

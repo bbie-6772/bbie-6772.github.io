@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="100%" role="img" aria-labelledby="title" font-family="Pretendard, Malgun Gothic, Segoe UI, sans-serif">
+  <title id="title">Pomapy.Arena 한 어셈블리의 18개 파일을 Server, Shared, Client 세 어셈블리로 나눈 구조</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#496479"/></marker>
+  </defs>
+  <rect width="720" height="330" rx="9" fill="#f6f9fc"/>
+  <text x="20" y="30" font-size="14" font-weight="700" fill="#a03030">전 · 어셈블리 1개</text>
+  <text x="270" y="30" font-size="14" font-weight="700" fill="#205c91">후 · 어셈블리 3개 (PR #4)</text>
+
+  <!-- 전 -->
+  <rect x="20" y="44" width="210" height="266" rx="9" fill="#fdeeee" stroke="#e3a9a9"/>
+  <text x="36" y="70" font-size="15" font-weight="700" fill="#182e45">Pomapy.Arena</text>
+  <text x="36" y="90" font-size="12" fill="#6b5050">파일 18개 · 서버·클라 공통</text>
+  <g font-size="12" fill="#5a3c3c">
+    <text x="36" y="118">화면·연출 10개</text>
+    <text x="36" y="138">경기 규칙·통신 형식 7개</text>
+    <text x="36" y="158" font-weight="700" fill="#a03030">StrategyCompiler (Gemini 호출)</text>
+  </g>
+  <text x="36" y="200" font-size="12" fill="#6b5050">서버·클라 구분은 파일 안의 #if</text>
+  <text x="36" y="222" font-size="12" fill="#6b5050">MatchRoot 하나가 #if로</text>
+  <text x="36" y="240" font-size="12" fill="#6b5050">서버·클라·로컬 세 역할</text>
+
+  <path d="M238 177H262" stroke="#496479" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Server -->
+  <rect x="270" y="44" width="200" height="110" rx="9" fill="#f1ecfb" stroke="#b5a3dc"/>
+  <text x="286" y="70" font-size="15" font-weight="700" fill="#4b2e91">Pomapy.Server</text>
+  <text x="286" y="90" font-size="12" fill="#5c4a80">UNITY_SERVER 또는 에디터만</text>
+  <text x="286" y="122" font-size="13" fill="#182e45">StrategyCompiler</text>
+
+  <!-- Client -->
+  <rect x="490" y="44" width="210" height="266" rx="9" fill="#fdf3ea" stroke="#e8c9ad"/>
+  <text x="506" y="70" font-size="15" font-weight="700" fill="#a0541d">Pomapy.Client</text>
+  <text x="506" y="90" font-size="12" fill="#7a5a40">아직 양쪽 빌드에 포함</text>
+  <g font-size="12" fill="#182e45">
+    <text x="506" y="118">MatchRoot</text>
+    <text x="506" y="138">BattleView ×4</text>
+    <text x="506" y="158">BattleEffects</text>
+    <text x="506" y="178">BuildEffects</text>
+    <text x="506" y="198">BuildMotion</text>
+    <text x="506" y="218">AnimalBattlePose</text>
+    <text x="506" y="238">ArenaGlyph</text>
+  </g>
+
+  <!-- Shared -->
+  <rect x="270" y="180" width="200" height="130" rx="9" fill="#e5f3ee" stroke="#94bfb5"/>
+  <text x="286" y="206" font-size="15" font-weight="700" fill="#155c52">Pomapy.Shared</text>
+  <text x="286" y="226" font-size="12" fill="#3d6b62">조건 없음 · 양쪽 빌드</text>
+  <g font-size="12" fill="#182e45">
+    <text x="286" y="252">MatchController · JobCombat</text>
+    <text x="286" y="272">Strategy · TacticalPlan</text>
+    <text x="286" y="292">SkillBuilds · Fighter… · ArenaWire</text>
+  </g>
+
+  <path d="M370 156V176" stroke="#496479" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M488 245H474" stroke="#496479" stroke-width="2" marker-end="url(#a)"/>
+  <text x="380" y="171" font-size="11" fill="#496479">참조</text>
+</svg>

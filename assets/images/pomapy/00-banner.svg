@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="100%" role="img" aria-labelledby="title" font-family="Pretendard, Malgun Gothic, Segoe UI, sans-serif">
+  <title id="title">포마피 개발 기록</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#205c91"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="360" rx="0" fill="#112538" stroke="none"/>
+  <path d="M 0 278 H 1000 M 0 82 H 1000 M 170 0 V 360 M 830 0 V 360" fill="none" stroke="#20394d" stroke-width="1"/>
+  <rect x="92" y="104" width="212" height="152" rx="22" fill="#18354c" stroke="#3c617d"/>
+  <rect x="394" y="82" width="212" height="196" rx="22" fill="#204660" stroke="#6da9cb"/>
+  <rect x="696" y="104" width="212" height="152" rx="22" fill="#18354c" stroke="#3c617d"/>
+  <path d="M 304 180 H 394 M 606 180 H 696" fill="none" stroke="#7cb7d8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 146 155 H 238 M 146 180 H 249 M 146 205 H 210 M 748 205 H 858 M 770 180 H 837 M 791 155 H 817" fill="none" stroke="#a8cce3" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 457 150 L 500 126 L 543 150 V 202 L 500 227 L 457 202 Z M 457 150 L 500 175 L 543 150 M 500 175 V 227" fill="none" stroke="#baddf0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

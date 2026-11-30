@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="100%" role="img" aria-labelledby="title" font-family="Pretendard, Malgun Gothic, Segoe UI, sans-serif">
+  <title id="title">PR #4에 남은 Windows 클라이언트 빌드 검사 결과</title>
+  <rect width="640" height="250" rx="9" fill="#f6f9fc"/>
+  <text x="20" y="30" font-size="14" font-weight="700" fill="#182e45">ArenaBuild.Client 결과물에서 확인한 것</text>
+
+  <!-- Managed 폴더 -->
+  <rect x="20" y="44" width="290" height="186" rx="9" fill="white" stroke="#d0dce7"/>
+  <text x="36" y="70" font-size="13" font-weight="700" fill="#496479">Managed 폴더의 포마피 DLL</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="14">
+    <text x="36" y="108" fill="#155c52">✔ Pomapy.Client.dll</text>
+    <text x="36" y="138" fill="#155c52">✔ Pomapy.Shared.dll</text>
+    <text x="36" y="168" fill="#a03030" text-decoration="line-through">  Pomapy.Server.dll</text>
+  </g>
+  <text x="36" y="198" font-size="12" fill="#a03030">Server 어셈블리 없음</text>
+
+  <!-- 문자열 검색 -->
+  <rect x="330" y="44" width="290" height="186" rx="9" fill="white" stroke="#d0dce7"/>
+  <text x="346" y="70" font-size="13" font-weight="700" fill="#496479">결과물 전체 문자열 검색</text>
+  <g font-size="14">
+    <text x="346" y="108" font-family="Consolas, Menlo, monospace" fill="#182e45">StrategyCompiler</text>
+    <text x="604" y="108" fill="#155c52" text-anchor="end" font-weight="700">0건</text>
+    <text x="346" y="138" font-family="Consolas, Menlo, monospace" fill="#182e45">GEMINI_API_KEY</text>
+    <text x="604" y="138" fill="#155c52" text-anchor="end" font-weight="700">0건</text>
+    <text x="346" y="168" fill="#182e45">Gemini API 주소</text>
+    <text x="604" y="168" fill="#155c52" text-anchor="end" font-weight="700">0건</text>
+  </g>
+  <text x="346" y="198" font-size="12" fill="#6b8193">서버 빌드는 모듈이 없어 실행하지 않음</text>
+</svg>

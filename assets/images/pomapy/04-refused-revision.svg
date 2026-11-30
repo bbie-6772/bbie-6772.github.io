@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="100%" role="img" aria-labelledby="title" font-family="Pretendard, Malgun Gothic, Segoe UI, sans-serif">
+  <title id="title">여섯 번째 해석 요청을 거절하는 두 경우. 다 쓴 뒤 보낸 요청이면 확정할 수 있고, 다섯 번째 해석 중에 보낸 요청이면 대기만 풀린다.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#496479"/></marker>
+  </defs>
+  <rect width="720" height="360" rx="9" fill="#f6f9fc"/>
+
+  <!-- A -->
+  <text x="20" y="30" font-size="15" font-weight="700" fill="#182e45">A. 다 쓴 뒤 버튼을 무시하고 보냄</text>
+  <rect x="20" y="44" width="330" height="54" rx="8" fill="white" stroke="#d0dce7"/>
+  <text x="36" y="66" font-size="12" fill="#6b8193">서버 상태</text>
+  <text x="36" y="86" font-size="14" fill="#182e45">번호 5 · 사용 5/5 · <tspan fill="#155c52" font-weight="700">검증된 초안 있음</tspan></text>
+  <path d="M185 102V118" stroke="#496479" stroke-width="2" marker-end="url(#a)"/>
+  <text x="195" y="114" font-size="12" fill="#496479">수정된 클라이언트가 6번 요청</text>
+  <rect x="20" y="124" width="330" height="76" rx="8" fill="#e7f1fb" stroke="#9bbbd7"/>
+  <text x="36" y="146" font-size="12" fill="#205c91">서버가 거절하면서</text>
+  <text x="36" y="168" font-size="14" fill="#182e45">번호를 6으로 올림</text>
+  <text x="36" y="189" font-size="14" fill="#182e45">초안은 그대로 둠</text>
+  <path d="M185 204V220" stroke="#496479" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="20" y="226" width="330" height="60" rx="8" fill="#e5f3ee" stroke="#94bfb5"/>
+  <text x="36" y="250" font-size="14" font-weight="700" fill="#155c52">보낸 6 = 받은 6 → 대기 끝</text>
+  <text x="36" y="272" font-size="14" fill="#155c52">남은 초안으로 바로 확정 가능</text>
+
+  <!-- B -->
+  <text x="370" y="30" font-size="15" font-weight="700" fill="#182e45">B. 다섯 번째 해석 중에 고쳐 보냄</text>
+  <rect x="370" y="44" width="330" height="54" rx="8" fill="white" stroke="#d0dce7"/>
+  <text x="386" y="66" font-size="12" fill="#6b8193">서버 상태</text>
+  <text x="386" y="86" font-size="14" fill="#182e45">번호 5 · 사용 5/5 · <tspan fill="#a0541d" font-weight="700">해석 중, 초안 비움</tspan></text>
+  <path d="M535 102V118" stroke="#496479" stroke-width="2" marker-end="url(#a)"/>
+  <text x="545" y="114" font-size="12" fill="#496479">정상 화면에서 6번 요청</text>
+  <rect x="370" y="124" width="330" height="76" rx="8" fill="#e7f1fb" stroke="#9bbbd7"/>
+  <text x="386" y="146" font-size="12" fill="#205c91">서버가 거절하면서</text>
+  <text x="386" y="168" font-size="14" fill="#182e45">번호를 6으로 올림</text>
+  <text x="386" y="189" font-size="14" fill="#182e45">'해석 중' 표시를 풂</text>
+  <path d="M535 204V220" stroke="#496479" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="370" y="226" width="330" height="60" rx="8" fill="#fdf3ea" stroke="#e8c9ad"/>
+  <text x="386" y="250" font-size="14" font-weight="700" fill="#a0541d">보낸 6 = 받은 6 → 대기 끝</text>
+  <text x="386" y="272" font-size="14" fill="#a0541d">확정할 초안은 없음</text>
+  <rect x="370" y="300" width="330" height="44" rx="8" fill="white" stroke="#e3a9a9" stroke-dasharray="4 3"/>
+  <text x="386" y="327" font-size="13" fill="#a03030">늦게 온 5번 해석 → 번호가 6이라 버림</text>
+</svg>
