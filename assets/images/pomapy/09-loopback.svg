@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="100%" role="img" aria-labelledby="title" font-family="Pretendard, Malgun Gothic, Segoe UI, sans-serif">
+  <title id="title">테스트 하나 안에 서버와 클라이언트 둘을 띄운다. 서버는 좌석마다 상대 작전을 비운 복사본을 보내고, 테스트는 상대 작전이 비어 있는지와 두 화면의 체력이 같은지 확인한다</title>
+  <defs>
+    <marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#205c91"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="300" rx="9" fill="#f6f9fc"/>
+  <rect x="12" y="12" width="696" height="276" rx="9" fill="none" stroke="#9bbbd7" stroke-dasharray="6 5"/>
+  <text x="30" y="36" font-size="13" font-weight="700" fill="#205c91">PlayMode 테스트 하나 · 같은 PC</text>
+
+  <rect x="250" y="52" width="220" height="70" rx="8" fill="#e7f1fb" stroke="#9bbbd7"/>
+  <text x="360" y="80" font-size="15" font-weight="700" fill="#182e45" text-anchor="middle">ServerRoot + TcpSeatListener</text>
+  <text x="360" y="104" font-size="13" fill="#496479" text-anchor="middle">빈 포트 · 가짜 모델로 해석</text>
+
+  <path d="M 300 126 L 180 168" stroke="#205c91" stroke-width="2" marker-end="url(#a9)"/>
+  <path d="M 420 126 L 540 168" stroke="#205c91" stroke-width="2" marker-end="url(#a9)"/>
+  <text x="212" y="140" font-size="12" font-weight="700" fill="#205c91" text-anchor="middle">ViewFor(A)</text>
+  <text x="508" y="140" font-size="12" font-weight="700" fill="#205c91" text-anchor="middle">ViewFor(B)</text>
+
+  <rect x="40" y="172" width="270" height="100" rx="8" fill="white" stroke="#d0dce7"/>
+  <text x="175" y="196" font-size="15" font-weight="700" fill="#182e45" text-anchor="middle">ClientRoot A</text>
+  <text x="60" y="222" font-size="13" fill="#182e45">내 작전 · "A만 아는 작전"</text>
+  <text x="60" y="244" font-size="13" fill="#a0541d">상대 원문 · 해석 · 단계 → 비어 있음</text>
+  <text x="60" y="264" font-size="13" fill="#496479">B 체력 = B 화면의 B 체력</text>
+
+  <rect x="410" y="172" width="270" height="100" rx="8" fill="white" stroke="#d0dce7"/>
+  <text x="545" y="196" font-size="15" font-weight="700" fill="#182e45" text-anchor="middle">ClientRoot B</text>
+  <text x="430" y="222" font-size="13" fill="#182e45">내 작전 · "B만 아는 작전"</text>
+  <text x="430" y="244" font-size="13" fill="#a0541d">상대 원문 · 해석 · 단계 → 비어 있음</text>
+  <text x="430" y="264" font-size="13" fill="#496479">Hit 이벤트 수신</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="100%" role="img" aria-labelledby="title" font-family="Pretendard, Malgun Gothic, Segoe UI, sans-serif">
+  <title id="title">MatchRoot는 씬이 보는 겉만 남기고, 안쪽 일을 ServerRoot, ClientRoot, TcpSeatListener로 나눴다</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#205c91"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="640" height="300" rx="9" fill="#f6f9fc"/>
+
+  <text x="110" y="34" font-size="15" font-weight="700" fill="#a0541d" text-anchor="middle">전</text>
+  <rect x="20" y="50" width="180" height="220" rx="8" fill="#fdf3ea" stroke="#e8c9ad"/>
+  <text x="110" y="82" font-size="17" font-weight="700" fill="#182e45" text-anchor="middle">MatchRoot</text>
+  <text x="110" y="104" font-size="13" fill="#a0541d" text-anchor="middle">298줄</text>
+  <text x="110" y="144" font-size="14" fill="#496479" text-anchor="middle">TCP 접속 받기</text>
+  <text x="110" y="170" font-size="14" fill="#496479" text-anchor="middle">경기 루프 · 전송</text>
+  <text x="110" y="196" font-size="14" fill="#496479" text-anchor="middle">기록 파일 쓰기</text>
+  <text x="110" y="222" font-size="14" fill="#496479" text-anchor="middle">화면 갱신 · 수신</text>
+
+  <path d="M 212 160 H 252" stroke="#205c91" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="440" y="34" font-size="15" font-weight="700" fill="#205c91" text-anchor="middle">후</text>
+  <rect x="262" y="50" width="160" height="220" rx="8" fill="#e7f1fb" stroke="#9bbbd7"/>
+  <text x="342" y="82" font-size="17" font-weight="700" fill="#182e45" text-anchor="middle">MatchRoot</text>
+  <text x="342" y="104" font-size="13" fill="#205c91" text-anchor="middle">약 120줄</text>
+  <text x="342" y="150" font-size="14" fill="#496479" text-anchor="middle">씬·프리팹이 보는</text>
+  <text x="342" y="172" font-size="14" fill="#496479" text-anchor="middle">공개 속성·메서드</text>
+  <text x="342" y="194" font-size="14" fill="#496479" text-anchor="middle">그대로 유지</text>
+
+  <rect x="450" y="50" width="170" height="62" rx="8" fill="white" stroke="#d0dce7"/>
+  <text x="535" y="76" font-size="15" font-weight="700" fill="#182e45" text-anchor="middle">ServerRoot</text>
+  <text x="535" y="98" font-size="13" fill="#496479" text-anchor="middle">경기 루프 · 좌석별 전송</text>
+  <rect x="450" y="129" width="170" height="62" rx="8" fill="white" stroke="#d0dce7"/>
+  <text x="535" y="155" font-size="15" font-weight="700" fill="#182e45" text-anchor="middle">TcpSeatListener</text>
+  <text x="535" y="177" font-size="13" fill="#496479" text-anchor="middle">TCP 접속 받기</text>
+  <rect x="450" y="208" width="170" height="62" rx="8" fill="white" stroke="#d0dce7"/>
+  <text x="535" y="234" font-size="15" font-weight="700" fill="#182e45" text-anchor="middle">ClientRoot</text>
+  <text x="535" y="256" font-size="13" fill="#496479" text-anchor="middle">수신 · 화면 갱신</text>
+
+  <path d="M 424 100 L 446 84" stroke="#205c91" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 424 160 H 446" stroke="#205c91" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 424 220 L 446 236" stroke="#205c91" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

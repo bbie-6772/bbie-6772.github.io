@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="100%" role="img" aria-labelledby="title" font-family="Pretendard, Malgun Gothic, Segoe UI, sans-serif">
+  <title id="title">Seat를 partial로 파일만 둘로 나누면 seat.hp 같은 접근 경로와 JSON 필드가 그대로다. 클래스를 둘로 쪼개면 화면 코드와 통신 형식을 모두 고쳐야 한다</title>
+  <rect x="0" y="0" width="720" height="270" rx="9" fill="#f6f9fc"/>
+
+  <text x="200" y="32" font-size="15" font-weight="700" fill="#205c91" text-anchor="middle">고른 방법 · partial class</text>
+  <rect x="20" y="46" width="360" height="150" rx="8" fill="#e7f1fb" stroke="#9bbbd7"/>
+  <text x="200" y="72" font-size="15" font-weight="700" fill="#182e45" text-anchor="middle">class Seat</text>
+  <rect x="36" y="86" width="158" height="94" rx="6" fill="white" stroke="#d0dce7"/>
+  <text x="115" y="110" font-size="14" font-weight="700" fill="#182e45" text-anchor="middle">PlayerState.cs</text>
+  <text x="115" y="134" font-size="13" fill="#496479" text-anchor="middle">변경 기회 · 초안</text>
+  <text x="115" y="156" font-size="13" fill="#496479" text-anchor="middle">해석 상태</text>
+  <rect x="206" y="86" width="158" height="94" rx="6" fill="white" stroke="#d0dce7"/>
+  <text x="285" y="110" font-size="14" font-weight="700" fill="#182e45" text-anchor="middle">FighterState.cs</text>
+  <text x="285" y="134" font-size="13" fill="#496479" text-anchor="middle">HP · 위치</text>
+  <text x="285" y="156" font-size="13" fill="#496479" text-anchor="middle">쿨다운 · 행동</text>
+  <text x="200" y="224" font-size="14" fill="#205c91" text-anchor="middle">seat.hp 그대로 · JSON 필드 그대로</text>
+  <text x="200" y="246" font-size="13" fill="#496479" text-anchor="middle">바뀐 건 파일 소유뿐</text>
+
+  <text x="550" y="32" font-size="15" font-weight="700" fill="#a0541d" text-anchor="middle">안 고른 방법 · 클래스 분리</text>
+  <rect x="410" y="46" width="290" height="150" rx="8" fill="#fdf3ea" stroke="#e8c9ad"/>
+  <rect x="426" y="86" width="122" height="94" rx="6" fill="white" stroke="#e8c9ad"/>
+  <text x="487" y="128" font-size="14" font-weight="700" fill="#182e45" text-anchor="middle">Player</text>
+  <rect x="562" y="86" width="122" height="94" rx="6" fill="white" stroke="#e8c9ad"/>
+  <text x="623" y="128" font-size="14" font-weight="700" fill="#182e45" text-anchor="middle">Fighter</text>
+  <text x="555" y="72" font-size="13" fill="#a0541d" text-anchor="middle">seat.fighter.hp ?</text>
+  <text x="555" y="224" font-size="14" fill="#a0541d" text-anchor="middle">화면 코드 전부 · 통신 형식 수정</text>
+</svg>
