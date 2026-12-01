@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" width="100%" font-family="Pretendard, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">수량을 1개에서 2개로 바꾸면 이전 가상 DOM과 새 가상 DOM을 비교해 바뀐 세 곳만 실제 DOM에 반영한다</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3d6fa8"/>
+    </marker>
+  </defs>
+  <rect width="600" height="270" rx="12" fill="#f7f9fb"/>
+  <g font-size="17" font-weight="650" fill="#45627d" text-anchor="middle">
+    <text x="120" y="32">이전 가상 DOM</text>
+    <text x="340" y="32">새 가상 DOM</text>
+    <text x="520" y="32">실제 DOM</text>
+  </g>
+  <g fill="#ffffff" stroke="#d5dde6">
+    <rect x="30" y="48" width="180" height="34" rx="6"/>
+    <rect x="30" y="90" width="180" height="34" rx="6"/>
+    <rect x="30" y="132" width="180" height="34" rx="6"/>
+    <rect x="30" y="174" width="180" height="34" rx="6"/>
+    <rect x="30" y="216" width="180" height="34" rx="6"/>
+    <rect x="250" y="132" width="180" height="34" rx="6"/>
+    <rect x="250" y="216" width="180" height="34" rx="6"/>
+  </g>
+  <g fill="#fbf0ef" stroke="#b86a6a" stroke-width="1.5">
+    <rect x="250" y="48" width="180" height="34" rx="6"/>
+    <rect x="250" y="90" width="180" height="34" rx="6"/>
+    <rect x="250" y="174" width="180" height="34" rx="6"/>
+  </g>
+  <g font-size="14" fill="#1d3a5c">
+    <text x="42" y="70">p · 수량 1개</text>
+    <text x="42" y="112">button − · disabled</text>
+    <text x="42" y="154">button +</text>
+    <text x="42" y="196">p · 합계 3,500원</text>
+    <text x="42" y="238">form · 배송 메모</text>
+    <text x="262" y="70">p · 수량 2개</text>
+    <text x="262" y="112">button − · 활성</text>
+    <text x="262" y="154">button +</text>
+    <text x="262" y="196">p · 합계 7,000원</text>
+    <text x="262" y="238">form · 배송 메모</text>
+  </g>
+  <g fill="none" stroke="#8fb0d4" stroke-width="1.5" stroke-dasharray="4 4">
+    <path d="M 210 149 H 250"/>
+    <path d="M 210 233 H 250"/>
+  </g>
+  <rect x="470" y="70" width="100" height="140" rx="8" fill="#ffffff" stroke="#3d6fa8" stroke-width="1.5"/>
+  <g font-size="14" fill="#1d3a5c" text-anchor="middle">
+    <text x="520" y="122">바뀐 세 곳만</text>
+    <text x="520" y="142">고친다</text>
+  </g>
+  <g fill="none" stroke="#a04040" stroke-width="1.8">
+    <path d="M 430 65 H 450 V 120 H 466" marker-end="url(#arrow)"/>
+    <path d="M 430 107 H 450"/>
+    <path d="M 430 191 H 450 V 120"/>
+  </g>
+</svg>

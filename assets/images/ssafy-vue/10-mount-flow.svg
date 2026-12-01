@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="100%" font-family="Pretendard, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">index.html이 main.js를 불러오고, main.js가 App.vue로 앱을 만들어 #app에 붙이는 순서</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3d6fa8"/>
+    </marker>
+  </defs>
+  <rect width="600" height="200" rx="12" fill="#f7f9fb"/>
+  <g fill="#ffffff" stroke="#d5dde6">
+    <rect x="16" y="40" width="172" height="120" rx="8"/>
+    <rect x="214" y="40" width="172" height="120" rx="8"/>
+    <rect x="412" y="40" width="172" height="120" rx="8"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#1d3a5c" text-anchor="middle">
+    <text x="102" y="72">index.html</text>
+    <text x="300" y="72">main.js</text>
+    <text x="498" y="72">App.vue</text>
+  </g>
+  <g font-family="Consolas, monospace" font-size="13" fill="#45627d" text-anchor="middle">
+    <text x="102" y="104">&lt;div id="app"&gt;</text>
+    <text x="102" y="122">&lt;/div&gt;</text>
+    <text x="300" y="104">createApp(App)</text>
+    <text x="300" y="122">.mount('#app')</text>
+    <text x="498" y="104">하위 컴포넌트를</text>
+    <text x="498" y="122">모은 루트</text>
+  </g>
+  <g font-size="14" fill="#6b7f95" text-anchor="middle">
+    <text x="102" y="148">① 처음 받는 빈 자리</text>
+    <text x="300" y="148">③ 앱을 만들어 붙임</text>
+    <text x="498" y="148">② import 대상</text>
+  </g>
+  <g fill="none" stroke="#3d6fa8" stroke-width="2">
+    <path d="M 188 100 H 210" marker-end="url(#arrow)"/>
+    <path d="M 412 100 H 390" marker-end="url(#arrow)"/>
+  </g>
+  <path d="M 300 160 V 182 H 102 V 164" fill="none" stroke="#a04040" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="200" y="196" font-size="13" fill="#a04040" text-anchor="middle">#app 안을 채움</text>
+</svg>
