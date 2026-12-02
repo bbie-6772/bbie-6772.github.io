@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="100%" font-family="Pretendard, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">App이 상품 목록과 메모를 갖고, 자식에게는 props로 내려보내며, 자식은 emit으로 변경을 요청한다</title>
+  <defs>
+    <marker id="down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3d6fa8"/></marker>
+    <marker id="up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a04040"/></marker>
+  </defs>
+  <rect width="600" height="250" rx="12" fill="#f7f9fb"/>
+  <rect x="190" y="20" width="220" height="64" rx="8" fill="#ffffff" stroke="#3d6fa8" stroke-width="1.5"/>
+  <text x="300" y="47" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#1d3a5c" text-anchor="middle">App.vue</text>
+  <text x="300" y="70" font-size="14" fill="#6b7f95" text-anchor="middle">items · memo를 가진 곳</text>
+  <g fill="#ffffff" stroke="#d5dde6">
+    <rect x="16" y="166" width="176" height="58" rx="8"/>
+    <rect x="212" y="166" width="176" height="58" rx="8"/>
+    <rect x="408" y="166" width="176" height="58" rx="8"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#1d3a5c" text-anchor="middle">
+    <text x="104" y="200">OrderSummary</text>
+    <text x="300" y="200">DeliveryMemo</text>
+    <text x="496" y="200">PackingList</text>
+  </g>
+  <g fill="none" stroke="#3d6fa8" stroke-width="2">
+    <path d="M 215 84 L 110 162" marker-end="url(#down)"/>
+    <path d="M 290 84 V 162" marker-end="url(#down)"/>
+    <path d="M 370 84 L 470 162" marker-end="url(#down)"/>
+  </g>
+  <g fill="none" stroke="#a04040" stroke-width="2" stroke-dasharray="6 4">
+    <path d="M 312 162 V 88" marker-end="url(#up)"/>
+    <path d="M 520 162 L 410 84" marker-end="url(#up)"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="140" y="118" fill="#3d6fa8">props ↓</text>
+    <text x="352" y="132" fill="#a04040">update ↑</text>
+    <text x="500" y="112" fill="#a04040">packItem ↑</text>
+  </g>
+</svg>
