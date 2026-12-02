@@ -53,7 +53,4 @@ tags: [Game, Unity, LLM, Playtesting, Multiplayer]
 
 ## 더 읽어볼 만한 것
 
-- [포마피 · 두 사람이 끝까지 만들 수 있는 분담]({% post_url 2026-11-30-pomapy-01-collaboration %})
-- [포마피 · 서버에 둔 키와 클라이언트에서 뺀 코드]({% post_url 2026-11-30-pomapy-02-server-build %})
-- [포마피 · 씬은 그대로 두고 서버 안쪽만 나누기]({% post_url 2026-12-01-pomapy-04-server-refactor %})
 - [포마피 저장소](https://github.com/ys143112/pomapy)

@@ -62,8 +62,6 @@ Server와 Client는 서로를 참조하지 않고 Shared만 본다. 그래서 Ge
 
 ## 더 읽어볼 만한 것
 
-- [포마피 · 두 사람이 끝까지 만들 수 있는 분담]({% post_url 2026-11-30-pomapy-01-collaboration %})
-- [포마피 · 해석을 거절한 뒤에도 대기는 풀려야 한다]({% post_url 2026-11-30-pomapy-03-interpret-limit %})
 - [포마피 어셈블리 분리 PR과 빌드 검증 기록](https://github.com/ys143112/pomapy/pull/4)
 - [Unity 6.3의 어셈블리 포함 조건](https://docs.unity.com/en-us/engine/6000.3/manual/programming-environment/script-compilation/assembly-definition-files/includes) · [Unity 에셋과 .meta](https://docs.unity.com/en-us/engine/6000.3/manual/assets-and-media/import-assets/asset-metadata)
 - [Gemini API 키 문서](https://aistudio.google.com/docs/api-key)

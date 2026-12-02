@@ -68,7 +68,6 @@ SSAFY 관통 프로젝트에 들어가기 전에, API를 쓰는 기획을 잡아
 
 ## 더 읽어볼 만한 것
 
-- [포마피 · 서버에 둔 키와 클라이언트에서 뺀 코드]({% post_url 2026-11-30-pomapy-02-server-build %})
 - [Minor On Air 회고 · 재료를 더할수록 맛을 모르게 됐다]({% post_url 2026-11-01-minor-on-air %})
 - [포마피 서버·클라이언트 분리 PR](https://github.com/ys143112/pomapy/pull/4) · [해석 횟수 제한 PR](https://github.com/ys143112/pomapy/pull/5)
 - [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow) · [GitHub에서 PR을 병합하는 방식](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github)

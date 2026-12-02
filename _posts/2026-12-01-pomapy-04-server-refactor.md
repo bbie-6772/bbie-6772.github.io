@@ -73,7 +73,4 @@ tags: [Game, Unity, C#, Architecture, Refactoring]
 
 ## 더 읽어볼 만한 것
 
-- [포마피 · 두 사람이 끝까지 만들 수 있는 분담]({% post_url 2026-11-30-pomapy-01-collaboration %})
-- [포마피 · 서버에 둔 키와 클라이언트에서 뺀 코드]({% post_url 2026-11-30-pomapy-02-server-build %})
-- [포마피 · 생각대로 안 움직여서 웃겼던 첫 대전]({% post_url 2026-12-01-pomapy-05-first-match %})
 - 포마피 PR: [종료 확정 #9](https://github.com/ys143112/pomapy/pull/9) · [상대 작전 가리기 #12](https://github.com/ys143112/pomapy/pull/12) · [LLM 포트 #13](https://github.com/ys143112/pomapy/pull/13) · [서버·클라이언트 루트 #14](https://github.com/ys143112/pomapy/pull/14) · [전투 분리 #15](https://github.com/ys143112/pomapy/pull/15) · [상태 모델 #16](https://github.com/ys143112/pomapy/pull/16)
