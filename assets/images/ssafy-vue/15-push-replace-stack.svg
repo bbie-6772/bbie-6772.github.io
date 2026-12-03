@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="100%" font-family="Pretendard, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">/checkout에서 push로 이동하면 기록이 쌓여 뒤로 가기가 /checkout으로, replace로 이동하면 /checkout 자리가 교체되어 뒤로 가기가 /cart로 간다</title>
+  <rect width="600" height="220" rx="12" fill="#f7f9fb"/>
+  <g font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="150" y="30" fill="#2f7a4f">router.push('/done')</text>
+    <text x="410" y="30" fill="#a05a10">router.replace('/done')</text>
+  </g>
+  <g fill="#ffffff" stroke="#d5dde6">
+    <rect x="60" y="48" width="180" height="32" rx="6"/>
+    <rect x="60" y="84" width="180" height="32" rx="6"/>
+    <rect x="60" y="120" width="180" height="32" rx="6"/>
+    <rect x="320" y="84" width="180" height="32" rx="6"/>
+    <rect x="320" y="120" width="180" height="32" rx="6"/>
+  </g>
+  <rect x="60" y="48" width="180" height="32" rx="6" fill="#e6f4ec" stroke="#2f7a4f"/>
+  <rect x="320" y="84" width="180" height="32" rx="6" fill="#fbefdf" stroke="#a05a10"/>
+  <g font-family="Consolas, monospace" font-size="13" fill="#1d3a5c" text-anchor="middle">
+    <text x="150" y="69">/done</text>
+    <text x="150" y="105">/checkout</text>
+    <text x="150" y="141">/cart</text>
+    <text x="410" y="105">/done</text>
+    <text x="410" y="141">/cart</text>
+  </g>
+  <g font-size="12" fill="#6b7f95">
+    <text x="248" y="69">← 새로 쌓임</text>
+    <text x="508" y="98">← /checkout</text>
+    <text x="508" y="113">자리를 교체</text>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="150" y="190" fill="#2f7a4f">뒤로 가기 → /checkout</text>
+    <text x="410" y="190" fill="#a05a10">뒤로 가기 → /cart</text>
+  </g>
+</svg>
