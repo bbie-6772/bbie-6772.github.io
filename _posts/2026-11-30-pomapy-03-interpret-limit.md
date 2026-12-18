@@ -5,7 +5,7 @@ subtitle: "작전 해석의 비용 상한과 거절 뒤 남겨야 할 경기 상
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/03-interpret-limit-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

@@ -5,7 +5,7 @@ subtitle: "Unity asmdef로 작전 해석기의 빌드 경계를 잡고 결과물
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/02-server-build-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

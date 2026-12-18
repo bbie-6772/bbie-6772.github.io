@@ -5,7 +5,7 @@ subtitle: "원딜 고양이에게 카이팅을 시켜 보고, 작전에 적지 �
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/10-action-rules-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

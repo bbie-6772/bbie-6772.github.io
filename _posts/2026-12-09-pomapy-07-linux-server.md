@@ -5,7 +5,7 @@ subtitle: "1차 MVP를 팀원과 한 판 해 보고 전투 방식을 다시 고�
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/07-linux-server-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

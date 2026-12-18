@@ -5,7 +5,7 @@ subtitle: "동물과 무기를 조합하던 MVP에서 캐릭터별 전직과 스
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/08-character-design-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

@@ -5,7 +5,7 @@ subtitle: "3주짜리 Unity 프로젝트에서 작업과 경기 상태의 책임
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/01-collaboration-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

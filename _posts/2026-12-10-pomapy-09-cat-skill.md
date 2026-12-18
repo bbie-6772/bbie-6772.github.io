@@ -5,7 +5,7 @@ subtitle: "기획과 달라진 환영 고양이의 스킬, 분신에 속아도 �
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/09-cat-skill-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

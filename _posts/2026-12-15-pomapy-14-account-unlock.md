@@ -5,7 +5,7 @@ subtitle: "테스트용 스위치 하나로 열던 직업을 계정마다 따로
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/14-account-unlock-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

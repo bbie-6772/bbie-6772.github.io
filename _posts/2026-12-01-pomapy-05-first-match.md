@@ -5,7 +5,7 @@ subtitle: "직접 빌드한 서버와 PC 두 대로 처음 붙어 본 경기 기
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/05-first-match-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

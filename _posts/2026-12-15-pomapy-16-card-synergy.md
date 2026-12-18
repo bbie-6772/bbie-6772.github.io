@@ -5,7 +5,7 @@ subtitle: "같은 카드 강화와 테마 세트, 프리즘을 넣고 4,374판�
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/16-card-synergy-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

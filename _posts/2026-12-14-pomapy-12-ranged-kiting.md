@@ -5,7 +5,7 @@ subtitle: "성격을 바꿔도 비슷하게 싸우던 고양이와 게이지가 
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/12-ranged-kiting-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

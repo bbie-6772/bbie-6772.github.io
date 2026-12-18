@@ -5,7 +5,7 @@ subtitle: "웹에서 쓰던 계정으로 Unity에 접속하기까지, 브라우�
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/15-browser-login-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

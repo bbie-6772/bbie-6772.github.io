@@ -5,7 +5,7 @@ subtitle: "빠져 있던 Utility 단계, Steam 배포에 서버가 필요한 이
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/06-plan-and-test-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

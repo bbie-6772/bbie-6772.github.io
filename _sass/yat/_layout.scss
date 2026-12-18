@@ -1039,3 +1039,30 @@ $transition-speed: 0.3s;
     background-color: darken($primary-color, 10%);
   }
 }
+
+/* 포마피 글에서는 오른쪽 삽화와 상단 메뉴를 피해 제목을 배치한다. */
+html .page-banner:has(.img-placeholder[src*="/images/pomapy/"][src$="-banner.svg"]:not([src$="/00-banner.svg"])) {
+  height: auto;
+  .wrapper {
+    display: flex;
+    align-items: center;
+    min-height: 50vh;
+  }
+  .page-banner-inner {
+    top: auto;
+    transform: none;
+    width: 65%;
+    padding: 72px 5px 32px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .post-title { font-size: clamp(26px, 3vw, 48px); }
+  .post-subtitle, .post-tags { padding-right: 0; }
+
+  @media (max-width: 650px) {
+    .page-banner-inner { width: 100%; padding-bottom: 30vw; }
+    .post-title { font-size: 23px; }
+    .post-subtitle { font-size: 16px; }
+    .post-tags .post-tag { font-size: 14px; margin-top: 4px; }
+  }
+}

@@ -5,7 +5,7 @@ subtitle: "팀원이 어디부터 고칠지 알 수 있도록 경기·전투·�
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/04-server-refactor-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

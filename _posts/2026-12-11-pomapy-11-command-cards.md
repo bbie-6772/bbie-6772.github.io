@@ -5,7 +5,7 @@ subtitle: "첫 판은 동물과 성격만 고르고, 싸우면서 작전을 하�
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/11-command-cards-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title">
+  <title id="title">해금할 때마다 전적을 다 읽어야 할까?</title>
+  <style>
+    @media (min-width: 651px) {
+      .art { transform: translate(66%, 0%); }
+    }
+    @media (max-width: 650px) {
+      .art { transform-origin: 0 50%; transform: translate(3%, 0%) scale(2.85); }
+    }
+    @media (max-width: 650px) and (min-height: 246px) {
+      .art { transform: translate(54%, 36%) scale(1.34); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".35">
+      <stop stop-color="#0b192f"/>
+      <stop offset=".54" stop-color="#132944"/>
+      <stop offset="1" stop-color="#253e73"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.3" fill="#a3dbff" opacity=".17"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#night)"/>
+  <rect width="100%" height="100%" fill="url(#dots)"/>
+  <g class="art">
+    <svg width="33%" height="100%" viewBox="-260 -160 520 320" stroke-linejoin="round" stroke-linecap="round">
+      <g fill="none" stroke="#88e9ff" opacity=".22">
+        <ellipse rx="238" ry="95" transform="rotate(-14)"/>
+        <ellipse rx="238" ry="95" transform="rotate(14)" stroke-dasharray="5 8"/>
+        <circle r="144"/>
+      </g>
+      <g transform="translate(-204 -96) rotate(0) scale(0.54)" opacity="1">
+      <path d="M0 -23 Q3 -3 20 0 Q3 3 0 23 Q-3 3 -20 0 Q-3 -3 0 -23" fill="#acf3ff" stroke="none" stroke-width="5"/>
+      </g>
+<g transform="translate(206 94) rotate(0) scale(0.65)" opacity="1">
+      <path d="M0 -23 Q3 -3 20 0 Q3 3 0 23 Q-3 3 -20 0 Q-3 -3 0 -23" fill="#ffcc70" stroke="none" stroke-width="5"/>
+      </g>
+<g transform="translate(-141 0) rotate(-35) scale(1.53)" opacity="1">
+      <circle cx="-26" cy="0" r="18" fill="none" stroke="#ffcc70" stroke-width="11"/>
+      <path d="M-7 0H46V14 M29 0V11" fill="none" stroke="#ffcc70" stroke-width="10"/>
+      </g>
+<path d="M-51 0H-20L22 -65H70 M-20 0L22 65H70" fill="none" stroke="#ffcc70" stroke-width="5"/>
+      <g transform="translate(135 -65) rotate(0) scale(1)" opacity="1">
+      <path d="M-26 -6V-21A26 26 0 0 1 26 -21V-6" fill="none" stroke="#acf3ff" stroke-width="9"/>
+      <rect x="-43" y="-9" width="86" height="61" rx="10" fill="#408bda" stroke="#acf3ff" stroke-width="4"/>
+      <circle cx="0" cy="16" r="9" fill="#10233e" stroke="none" stroke-width="5"/>
+      <path d="M0 16v17" fill="none" stroke="#10233e" stroke-width="7"/>
+      </g>
+<g transform="translate(135 65) rotate(0) scale(1)" opacity="1">
+      <path d="M-26 -6V-21A26 26 0 0 1 26 -21V-6" fill="none" stroke="#acf3ff" stroke-width="9"/>
+      <rect x="-43" y="-9" width="86" height="61" rx="10" fill="#408bda" stroke="#acf3ff" stroke-width="4"/>
+      <circle cx="0" cy="16" r="9" fill="#10233e" stroke="none" stroke-width="5"/>
+      <path d="M0 16v17" fill="none" stroke="#10233e" stroke-width="7"/>
+      </g>
+
+    </svg>
+  </g>
+</svg>

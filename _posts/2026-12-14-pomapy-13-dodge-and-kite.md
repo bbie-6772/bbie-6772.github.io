@@ -5,7 +5,7 @@ subtitle: "공격 모션에 반응하는 시간부터 평타 한 대를 치고 �
 author: bbie
 categories: Pomapy
 banner:
-  image: /assets/images/pomapy/00-banner.svg
+  image: /assets/images/pomapy/13-dodge-and-kite-banner.svg
   opacity: 0.9
   background: "#112538"
   height: "50vh"
