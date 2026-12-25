@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 720 325" role="img" aria-labelledby="title">
+  <title id="title">빌드 사이에 바뀐 설정은 원래대로, Library는 그대로</title>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  </style>
+  <rect width="720" height="325" rx="20" fill="#f4f7fb"/>
+  <text x="32" y="45" fill="#152f4d" font-size="24" font-weight="700" text-anchor="start">러너 전용 작업 폴더</text>
+  <rect x="32" y="70" width="656" height="65" rx="12" fill="#152f4d"/>
+  <text x="360" y="111" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">Library   ·   Unity가 처리해 둔 에셋 재사용</text>
+  <rect x="32" y="165" width="122" height="95" rx="12" fill="#fff"/>
+  <text x="93" y="204" fill="#152f4d" font-size="20" font-weight="700" text-anchor="middle">빌드 준비</text>
+  <text x="93" y="234" fill="#152f4d" font-size="17" font-weight="500" text-anchor="middle">커밋 상태로</text>
+  <path d="M167 211h29m-9 -8 9 8-9 8" fill="none" stroke="#466484" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.3" />
+  <rect x="210" y="165" width="122" height="95" rx="12" fill="#dceafc"/>
+  <text x="271" y="204" fill="#2963af" font-size="20" font-weight="700" text-anchor="middle">Linux 서버</text>
+  <text x="271" y="234" fill="#2963af" font-size="17" font-weight="500" text-anchor="middle">전용 서버 빌드</text>
+  <path d="M345 211h29m-9 -8 9 8-9 8" fill="none" stroke="#466484" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.3" />
+  <rect x="388" y="165" width="122" height="95" rx="12" fill="#d7f3ed"/>
+  <text x="449" y="204" fill="#087670" font-size="20" font-weight="700" text-anchor="middle">설정 복원</text>
+  <text x="449" y="234" fill="#087670" font-size="17" font-weight="500" text-anchor="middle">한 번 더</text>
+  <path d="M523 211h29m-9 -8 9 8-9 8" fill="none" stroke="#466484" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.3" />
+  <rect x="566" y="165" width="122" height="95" rx="12" fill="#dceafc"/>
+  <text x="627" y="204" fill="#2963af" font-size="20" font-weight="700" text-anchor="middle">WebGL</text>
+  <text x="627" y="234" fill="#2963af" font-size="17" font-weight="500" text-anchor="middle">웹 빌드</text>
+  <path d="M271 267v19h32" fill="none" stroke="#087670" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+  <text x="315" y="294" fill="#087670" font-size="19" font-weight="700" text-anchor="start">에디터가 바꾼 URP 설정</text>
+</svg>

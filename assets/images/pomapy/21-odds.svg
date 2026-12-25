@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 720 369" role="img" aria-labelledby="title">
+  <title id="title">라운드가 바뀌어도 프리즘 확률은 누적 전투 시간을 따른다</title>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  </style>
+  <rect width="720" height="369" rx="20" fill="#f4f7fb"/>
+  <text x="30" y="42" fill="#152f4d" font-size="24" font-weight="700" text-anchor="start">프리즘이 나올 확률</text>
+  <rect x="70" y="73" width="300" height="190" rx="0" fill="#e6effc"/>
+  <rect x="370" y="73" width="300" height="190" rx="0" fill="#e8e0f6"/>
+  <path d="M370 63V263" fill="none" stroke="#7143ac" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M70 263H670" fill="none" stroke="#96aeca" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+  <path d="M70 256 L340 219 L610 98 H670" fill="none" stroke="#7143ac" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+  <circle cx="70" cy="256" r="11" fill="#fff"/>
+  <circle cx="70" cy="256" r="7" fill="#7143ac"/>
+  <text x="70" y="237" fill="#7143ac" font-size="23" font-weight="700" text-anchor="middle">2%</text>
+  <text x="70" y="290" fill="#466484" font-size="19" font-weight="700" text-anchor="middle">0초</text>
+  <circle cx="340" cy="219" r="11" fill="#fff"/>
+  <circle cx="340" cy="219" r="7" fill="#7143ac"/>
+  <text x="340" y="200" fill="#7143ac" font-size="23" font-weight="700" text-anchor="middle">12%</text>
+  <text x="340" y="290" fill="#466484" font-size="19" font-weight="700" text-anchor="middle">45초</text>
+  <circle cx="610" cy="98" r="11" fill="#fff"/>
+  <circle cx="610" cy="98" r="7" fill="#7143ac"/>
+  <text x="610" y="79" fill="#7143ac" font-size="23" font-weight="700" text-anchor="middle">45%</text>
+  <text x="610" y="290" fill="#466484" font-size="19" font-weight="700" text-anchor="middle">90초</text>
+  <text x="350" y="95" fill="#2963af" font-size="19" font-weight="700" text-anchor="end">50초에 종료</text>
+  <text x="390" y="95" fill="#7143ac" font-size="19" font-weight="700" text-anchor="start">다음 라운드</text>
+  <rect x="70" y="307" width="300" height="45" rx="7" fill="#dceafc"/>
+  <rect x="370" y="307" width="300" height="45" rx="7" fill="#e8e0f6"/>
+  <text x="220" y="336" fill="#2963af" font-size="21" font-weight="700" text-anchor="middle">1라운드</text>
+  <text x="520" y="336" fill="#7143ac" font-size="21" font-weight="700" text-anchor="middle">2라운드</text>
+</svg>
