@@ -113,7 +113,7 @@ export function mountReader(root,{album,number,cover,next,onNext,onBack,track,di
   function sync() {
     raf=0;
     if(!sticky||sheet.open) return;
-    const moved=top-book.getBoundingClientRect().top;
+    const moved=top-pin.parentElement.getBoundingClientRect().top;
     setCut(Math.max(0,Math.min(last,Math.round(moved/step))));
   }
   function requestSync() { if(!raf) raf=requestAnimationFrame(sync); }
@@ -126,6 +126,7 @@ export function mountReader(root,{album,number,cover,next,onNext,onBack,track,di
     top=bar.offsetHeight+Math.max(0,Math.floor((free-h)/2));
     step=Math.round(Math.min(335,Math.max(194,free*.39)));
     book.style.setProperty('--pin-top',top+'px');
+    book.style.setProperty('--reading-space',Math.max(0,top-bar.offsetHeight)+'px');
     book.style.setProperty('--travel',sticky?step*last+'px':'0px');
     pin.classList.toggle('pr-static',!sticky);
     $('.pr-result')?.setAttribute('aria-hidden',active!==last&&sticky);
@@ -133,7 +134,7 @@ export function mountReader(root,{album,number,cover,next,onNext,onBack,track,di
   }
   function jump(n,smooth=true) {
     if(n<0||n>last)return;
-    const distance=book.getBoundingClientRect().top-top+(sticky?step*n:0);
+    const distance=pin.parentElement.getBoundingClientRect().top-top+(sticky?step*n:0);
     if(!sticky) setCut(n);
     if(sticky || !smooth)
       window.scrollBy({top:distance,behavior:smooth&&!calm.matches&&Math.abs(distance)<innerHeight*1.4?'smooth':'instant'});

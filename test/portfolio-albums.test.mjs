@@ -43,7 +43,9 @@ test('41개 이야기에서 문장과 삽화를 한 장면씩 넘긴다', () => 
     for (const [i,t] of tracks.entries()) {
       const n = t.lines.length;
       assert.equal(n,id==='phone' && [1,3].includes(i) ? 4 : id==='emi' && i===0 ? 2 : 3);
-      assert.ok(t.title && t.name && t.start && t.end && t.result && t.detail.length);
+      assert.ok(t.title && t.name && t.start && t.end && t.detail.length);
+      if(id==='phone' && i===3) assert.match(t.lines.at(-1),/계약/);
+      else assert.ok(t.result);
       assert.equal(t.alts.length,n);
       assert.ok([...t.lines,...t.alts,...t.detail].every(s=>s.trim().length>4));
       const track = trackMarkup(id,t,i);

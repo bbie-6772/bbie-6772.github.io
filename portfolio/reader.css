@@ -51,7 +51,7 @@
 @keyframes slide-out{from{transform:translateX(-31%) rotate(-80deg)}}
 
 /* 한 이야기를 고르면 문장과 삽화가 같은 박자로 넘어간다. */
-.pr-book{background:var(--paper);padding-bottom:clamp(26px,5svh,72px)}
+.pr-book{background:var(--paper);padding-block:var(--reading-space)}
 .pr-track::after{content:"";display:block;height:var(--travel)}
 .pr-pin{position:sticky;top:var(--pin-top);padding-block:20px}
 .pr-pin.pr-static{position:relative;top:auto}
@@ -66,6 +66,7 @@
 .pr-text{grid-area:text;align-self:start}
 .pr-lines button{display:block;color:#746a71;font-size:clamp(16px,1.26vw,18px);line-height:1.6;font-weight:500;text-align:left;width:100%;padding-block:8px;transition:color .2s}
 .pr-lines button[aria-pressed=true]{color:var(--ink);font-weight:800}
+.pr-text:not(:has(.pr-result)) .pr-lines button:last-child[aria-pressed=true]{color:var(--green)}
 .pr-lines button:hover,.pr-tools button:hover{color:var(--red)}
 .pr-result{color:var(--green);font-size:clamp(18px,1.6vw,23px);font-weight:850;line-height:1.48;margin-top:15px;transition:opacity .25s,transform .25s;text-wrap:pretty}
 .pr-result[aria-hidden=true]{opacity:0;transform:translateY(8px);visibility:hidden}
