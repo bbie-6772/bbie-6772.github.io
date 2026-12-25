@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0e16">
+<title>삐에 레코드 · 기술영업과 FDE 포트폴리오</title>
+<link rel="icon" href="bbie-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><filter id="cut" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="m"/><feFlood flood-color="#fff"/><feComposite in2="m" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+
+
+<main id="shop">
+  <header class="brand">
+    <h1><img src="bbie-icon.png" alt="">삐에 레코드</h1>
+    <p>기술영업 · FDE 포트폴리오</p>
+    <span id="count"></span>
+  </header>
+  <nav aria-label="앨범 찾아보기"></nav>
+  <section class="selection" aria-labelledby="title">
+    <div id="plate" aria-live="polite" aria-atomic="true">
+      <span></span>
+      <h2 id="title"></h2>
+      <p></p>
+    </div>
+    <div id="room">
+      <div id="shelf" aria-hidden="true"></div>
+      <div id="stage">
+        <button id="case" aria-describedby="caption">
+          <span class="disc" aria-hidden="true"></span><span class="front"></span>
+        </button>
+      </div>
+      <button class="arrow" id="prev" aria-label="이전 앨범">‹</button>
+      <button class="arrow" id="next" aria-label="다음 앨범">›</button>
+    </div>
+    <div class="play">
+      <button id="open">소개부터 읽기 <span aria-hidden="true">→</span></button>
+      <small><kbd>←</kbd> <kbd>→</kbd> 앨범 이동　<kbd>Enter</kbd> 열기</small>
+    </div>
+  </section>
+  <aside aria-labelledby="tracks-title">
+    <h2 id="tracks-title">이야기 바로가기</h2>
+    <div id="memos"></div>
+  </aside>
+  <footer>
+    <span id="bbie" aria-hidden="true"></span>
+    <div id="caption"></div>
+    <ul class="skills" aria-label="역량"></ul>
+  </footer>
+</main>
+
+<article id="album" hidden tabindex="-1"></article>
+<script type="module" src="main.js"></script>
+</body>
+</html>
