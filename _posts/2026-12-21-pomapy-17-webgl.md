@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 포마피 - < 웹에서 플레이를 눌렀는데 파일이 받아진다 >
+title: 포마피 - < 링크 하나면 될 줄 알았는데 >
 subtitle: "Unity WebGL 첫 배포에서 사라진 한글과 숲, 휴대폰 밖으로 밀려난 게임 화면"
 author: bbie
 categories: Pomapy
@@ -15,11 +15,11 @@ tags: [Game, Unity, WebGL, Deployment, CSS, Troubleshooting]
 
 ## 개요
 
-웹에서 플레이를 눌렀더니 파일 하나를 내려받는다. 설치할 필요 없이 링크만 보내면 한 판 할 수 있게 하려고 Unity에서 WebGL 빌드까지 따로 뽑았는데, 정작 그 링크를 열면 게임 화면이 안 나온다.
+다른 사람에게 포마피를 한번 해 보라고 하려면 압축 파일부터 보내야 했다. 받은 사람은 압축을 풀고, 폴더를 열어서 실행 파일을 찾아 켜야 한다. 한 판 해 보기까지가 너무 번거로우니 링크만 누르면 바로 시작할 수 있게 Unity에서 WebGL 빌드를 따로 뽑아 사이트에 올렸다.
 
-설정을 고쳤다고 해서 시크릿 탭으로 다시 들어가 봤는데도 똑같이 파일을 받았다.
+그런데 플레이를 눌렀더니 게임은 안 나오고 파일이 하나 받아졌다. 설치 없이 하자고 웹에 올린 건데 또 다운로드다. 설정을 고쳤다고 해서 시크릿 탭으로 다시 들어가 봐도 똑같이 파일만 받았다.
 
-## 서버는 이미 200을 보내고 있었다
+## 200인데 다운로드
 
 `/play/`에 접속하면 nginx가 먼저 HTML 문서를 보내고 그 안에 있는 자바스크립트가 게임을 불러온다. 첫 번째 파일부터 브라우저가 HTML로 읽지 못하고 있었다.
 
@@ -44,7 +44,7 @@ WebAssembly( `.wasm` ) 파일 형식 하나를 추가하려다 이 경로에서 
 
 수정 후에도 다운로드가 되던 시점의 기록에는 304 응답이 남아 있었다. 브라우저가 이전 응답을 다시 썼을 가능성이 있어 `Cache-Control: no-cache`로 재사용 전에 서버에 확인하도록 바꿨다. 시크릿 탭에서도 같은 이유였는지는 확인하지 못했다.
 
-## 처음엔 글자가 없었고, 다음엔 숲이 없었다
+## 글자 없는 버튼, 숲 없는 배경
 
 게임 화면이 떴다고 전부 그려진 건 아니었다. 사이트에 올리기 전 로컬에서 첫 빌드를 띄웠을 때는 글자부터 빠져 있었다.
 
@@ -73,7 +73,7 @@ FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)
 
 [![12월 22일 재배포한 사이트의 타이틀 화면. 같은 자리에 숲이 다시 그려졌다.](/assets/images/pomapy/17-forest-after.jpg){: style="width: 100%; max-width: 960px; height: auto;" }](/assets/images/pomapy/17-forest-after.jpg)
 
-## 뽑기 화면 때문에 게임 오른쪽이 잘렸다
+## 뽑기 화면과 이름이 겹친 게임
 
 [![너비 375px로 재현한 수정 전 페이지. 로딩 중인 게임 영역의 오른쪽 끝이 잘린다.](/assets/images/pomapy/17-narrow.jpg){: style="width: 100%; max-width: 960px; height: auto;" }](/assets/images/pomapy/17-narrow.jpg) [![같은 너비에서 수정 후 게임이 양쪽 여백 안에 들어온 모습.](/assets/images/pomapy/17-fit.jpg){: style="width: 100%; max-width: 960px; height: auto;" }](/assets/images/pomapy/17-fit.jpg)
 {: style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: center;" }
@@ -86,7 +86,7 @@ FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)
 
 게임 쪽 이름을 `.game-stage`로 따로 짓고 폭을 부모 너비에 맞췄다. 브라우저 폭을 375px로 맞춰 다시 쟀을 때 게임은 그 327px 안에 들어왔다.
 
-## 다시 접속하러 온 사람을 막고 있었다
+## 이미 접속해 있다는 또 다른 나
 
 휴대폰에서 시작을 눌렀을 때는 이미 다른 경기에 접속해 있다는 안내까지 떴다. 먼저 열어 둔 탭이나 다른 기기에 접속이 남아 있으면 새로 들어온 쪽을 막고 있었다.
 
@@ -104,11 +104,11 @@ c.Account = account;
 
 [![로컬 테스트 계정으로 두 번째 탭에서 로그인한 뒤 첫 탭에 연결을 끊었다는 안내가 표시됐다.](/assets/images/pomapy/17-session.jpg){: style="width: 100%; max-width: 960px; height: auto;" }](/assets/images/pomapy/17-session.jpg)
 
-바꾼 뒤에 먼저 열어 둔 탭을 찍은 사진이다. 로컬에서 같은 계정으로 다른 탭에 로그인하자 이쪽에는 연결을 끊었다고 나오고 새 탭은 로비로 들어갔다. 접속 인원은 한 명 그대로였다. 끊긴 경기까지 이어지진 않는다.
+로컬에서 같은 계정으로 다른 탭에 로그인하자, 먼저 열어 둔 탭에는 이렇게 연결을 끊었다고 나오고 새 탭은 로비로 들어갔다. 접속 인원은 그대로 한 명이다. 대신 하던 경기까지 이어지진 않는다.
 
 ## 소감
 
-PC에 게임을 켜 두고 나왔는데 휴대폰으로 접속하려면 집에 가서 PC부터 끄고 와야 한다면 웹으로 만들고도 꽤 불편할 것 같다. 같은 계정으로 다시 로그인했다면 지금 내 손에 있는 기기에서 게임을 할 수 있는 쪽이 좋았다.
+링크 하나 보내는 게 이렇게 손이 많이 갈 줄은 몰랐다. 그래도 주소만 치면 내가 만든 게임이 켜지는 걸 보니까, 이제 진짜 남한테 해 보라고 할 수 있겠다 싶었다.
 
 ## 더 읽어볼 만한 것
 

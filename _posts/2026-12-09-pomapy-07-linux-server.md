@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 포마피 - < 만들긴 했는데, 이거 재밌나? >
+title: 포마피 - < 돌아는 가는데, 재밌나? >
 subtitle: "1차 MVP를 팀원과 한 판 해 보고 전투 방식을 다시 고민하게 된 이유"
 author: bbie
 categories: Pomapy

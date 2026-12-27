@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title">
-  <title id="title">기획은 다시 맞추고, 테스트는 빌드 없이</title>
+  <title id="title">같은 기획, 다른 기억</title>
   <style>
     @media (min-width: 651px) {
       .art { transform: translate(66%, 0%); }

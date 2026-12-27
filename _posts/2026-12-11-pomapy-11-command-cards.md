@@ -1,7 +1,7 @@
 ---
 layout: post
-title: 포마피 - < 게임을 시작하려는데 뭘 적어야 하지? >
-subtitle: "첫 판은 동물과 성격만 고르고, 싸우면서 작전을 하나씩 더하기까지"
+title: 포마피 - < 첫 판은 객관식으로 >
+subtitle: "동물과 성격만 고르고 시작해서, 싸우면서 작전을 하나씩 더하기까지"
 author: bbie
 categories: Pomapy
 banner:

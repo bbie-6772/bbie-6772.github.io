@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title">
-  <title id="title">게임에 로그인하려는데 브라우저가 열린다</title>
+  <title id="title">웹에서 끊어 온 입장권</title>
   <style>
     @media (min-width: 651px) {
       .art { transform: translate(66%, 0%); }

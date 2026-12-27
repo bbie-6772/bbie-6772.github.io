@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title">
-  <title id="title">서로 눈치만 보다가 스킬 쿨이 돌면 싸운다</title>
+  <title id="title">냥이들의 눈치 게임</title>
   <style>
     @media (min-width: 651px) {
       .art { transform: translate(66%, 0%); }

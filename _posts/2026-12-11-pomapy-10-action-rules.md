@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 포마피 - < 작전을 어디까지 정해 줘야 할까? >
+title: 포마피 - < 카이팅 한마디로 퉁쳤더니 >
 subtitle: "원딜 고양이에게 카이팅을 시켜 보고, 작전에 적지 않은 순간의 행동을 정하기까지"
 author: bbie
 categories: Pomapy
@@ -19,7 +19,7 @@ tags: [Game, Unity, AI, LLM, Game-Design, Testing]
 
 스킬도 다 만들어 놨겠다, 이 정도는 말로만 적어 줘도 LLM이 알아서 잘 조합해 주겠지 싶었다. 그런데 고양이가 언제 뛰어드는지 보기도 전에 작전 입력창에서 막혔다.
 
-## 원거리에서 때리라는 말을 카이팅으로 바꿔 봤다
+## 카이팅이라고 하면 알아들을까?
 
 [![원딜 고양이에게 마무리할 때만 접근하고 그전에는 카이팅하라고 입력하자 행동 종류를 하나만 선택하라는 오류가 나온 화면](/assets/images/pomapy/dec11-kite.webp){: style="width: 100%; max-width: 510px; height: auto;" }](/assets/images/pomapy/dec11-kite.webp)
 

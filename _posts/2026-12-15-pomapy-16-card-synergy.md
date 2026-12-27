@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 포마피 - < 밸런스를 맞추다가 한 판쯤은 무너져도 좋겠다고 생각했다 >
+title: 포마피 - < 한 판쯤은 사기 조합이라도 >
 subtitle: "같은 카드 강화와 테마 세트, 프리즘을 넣고 4,374판을 돌려 본 결과"
 author: bbie
 categories: Pomapy

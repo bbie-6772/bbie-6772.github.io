@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 포마피 - < 동물은 여섯에서 셋으로 줄였다 >
+title: 포마피 - < 동물 셋, 직업 아홉 >
 subtitle: "동물과 무기를 조합하던 MVP에서 캐릭터별 전직과 스킬을 설계하기까지"
 author: bbie
 categories: Pomapy

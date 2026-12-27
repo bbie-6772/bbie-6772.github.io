@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 포마피 - < 게임에 로그인하려는데 브라우저가 열린다 >
+title: 포마피 - < 웹에서 끊어 온 입장권 >
 subtitle: "웹에서 쓰던 계정으로 Unity에 접속하기까지, 브라우저 승인과 일회용 티켓"
 author: bbie
 categories: Pomapy
@@ -23,7 +23,7 @@ tags: [Game, Unity, Game-Server, Authentication, Deployment, Troubleshooting]
 
 [![12월 15일 Unity 타이틀 화면. 브라우저로 로그인 버튼과 이 PC에 자동 로그인 선택지가 있다.](/assets/images/pomapy/dec15-title.webp){: style="width: 100%; max-width: 960px; height: auto;" }](/assets/images/pomapy/dec15-title.webp)
 
-## 로그인 버튼을 게임으로 옮겼다
+## 게임 안으로 들어온 로그인 버튼
 
 [![기존에는 웹에서 연결 코드를 발급받아 게임 실행 인자로 넘겼다. 변경 후에는 게임이 브라우저를 열고 승인 결과를 직접 받는다.](/assets/images/pomapy/dec15-login-compare.webp){: style="width: 100%; max-width: 960px; height: auto;" }](/assets/images/pomapy/dec15-login-compare.webp)
 
@@ -37,7 +37,7 @@ tags: [Game, Unity, Game-Server, Authentication, Deployment, Troubleshooting]
 
 ④에서 화살표가 반대로 돌아온다. 평소엔 게임 서버에 접속하는 쪽이던 Unity 클라이언트가 이번엔 브라우저의 접속을 기다린다.
 
-## Unity 클라이언트가 잠깐 서버가 된다
+## 잠깐 서버가 된 Unity 클라이언트
 
 로그인 버튼을 누르면 Unity는 브라우저를 띄우기 전에 포트를 하나 잠깐 연다.
 
