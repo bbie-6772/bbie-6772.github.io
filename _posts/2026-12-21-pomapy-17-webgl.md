@@ -46,10 +46,12 @@ WebAssembly( `.wasm` ) 파일 형식 하나를 추가하려다 이 경로에서 
 
 ## 처음엔 글자가 없었고, 다음엔 숲이 없었다
 
+게임 화면이 떴다고 전부 그려진 건 아니었다. 사이트에 올리기 전 로컬에서 첫 빌드를 띄웠을 때는 글자부터 빠져 있었다.
+
 [![12월 21일 첫 WebGL 빌드. 제목이 비고 시작 버튼에는 화살표만 남았다.](/assets/images/pomapy/17-font-before.jpg){: style="width: 100%; max-width: 960px; height: auto;" }](/assets/images/pomapy/17-font-before.jpg) [![나눔고딕을 포함한 같은 날의 로컬 빌드. 포마피와 시작이 보인다.](/assets/images/pomapy/17-font-after.jpg){: style="width: 100%; max-width: 960px; height: auto;" }](/assets/images/pomapy/17-font-after.jpg)
 {: style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: center;" }
 
-왼쪽이 사이트에 올리기 전 로컬에서 띄운 첫 빌드다. 노란 시작 버튼에는 화살표 하나만 남았다. 오른쪽은 글꼴을 넣고 다시 뽑은 빌드다.
+왼쪽이 그때 화면인데, 노란 시작 버튼에 화살표 하나만 남았다. 오른쪽은 글꼴을 넣고 다시 뽑은 빌드다.
 
 PC에서는 맑은 고딕을 찾아 쓰고 있었다. WebGL 빌드에선 그 방법으로 쓸 한글 글꼴이 없어 나눔고딕을 같이 넣어 줬다.
 
@@ -59,7 +61,7 @@ font = Resources.Load<Font>("Fonts/NanumGothic-Regular"); // the browser has no 
 
 [![사이트 디자인을 적용한 뒤의 PC 웹 화면. 제목과 버튼만 남고 숲이 검게 나온다.](/assets/images/pomapy/17-forest-before.jpg){: style="width: 100%; max-width: 960px; height: auto;" }](/assets/images/pomapy/17-forest-before.jpg)
 
-이번에는 휴대폰으로 들어가 보니 배경이 검게 나왔다. 위 사진은 같은 배포본을 **PC 브라우저**에서 열어 본 건데 여기서도 숲이 통째로 사라졌다. 글자는 멀쩡하다.
+이번에는 휴대폰으로 들어가 보니 배경이 검게 나왔다. 위 사진은 같은 배포본을 **PC 브라우저**에서 열어 본 건데 여기서도 숲이 통째로 사라졌다. 글자는 멀쩡하다. 이때 나온 오류는 이랬다.
 
 ```text
 FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)
@@ -80,13 +82,15 @@ FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)
 
 기존 사이트와 디자인을 맞추려고 공통 CSS를 가져오면서 게임이 들어갈 자리에 `.stage`라는 이름을 붙였다. 마침 뽑기 화면도 이름이 `.stage`였다.
 
-뽑기 쪽에서 작은 화면일 때도 높이를 최소 220px로 잡아 둔 덕분에, 가로세로 비율이 16:9인 게임은 폭이 약 391px( 220 × 16 ÷ 9 )까지 늘어났다. 휴대폰 폭이 375px인데 양옆으로 여백까지 24px씩 두고 있었다.
+뽑기 쪽에서 작은 화면일 때도 높이를 최소 220px로 잡아 둔 탓에, 가로세로 비율이 16:9인 게임은 폭이 약 391px( 220 × 16 ÷ 9 )까지 늘어났다. 휴대폰 폭 375px에서 양옆 여백을 24px씩 빼면 327px밖에 안 남으니, 넘친 만큼 오른쪽이 잘렸다.
 
-게임 쪽 이름을 `.game-stage`로 따로 짓고 폭을 부모 너비에 맞췄다. 브라우저 폭을 375px로 맞춰 다시 쟀을 때 게임은 남은 327px 안에 들어왔다.
+게임 쪽 이름을 `.game-stage`로 따로 짓고 폭을 부모 너비에 맞췄다. 브라우저 폭을 375px로 맞춰 다시 쟀을 때 게임은 그 327px 안에 들어왔다.
 
 ## 다시 접속하러 온 사람을 막고 있었다
 
 휴대폰에서 시작을 눌렀을 때는 이미 다른 경기에 접속해 있다는 안내까지 떴다. 먼저 열어 둔 탭이나 다른 기기에 접속이 남아 있으면 새로 들어온 쪽을 막고 있었다.
+
+순서를 뒤집어서, 같은 계정이 다시 들어오면 먼저 있던 연결을 끊고 새로 온 쪽을 들여보냈다.
 
 ```csharp
 var old = connections.Find(x => x.Account?.account == account.account);

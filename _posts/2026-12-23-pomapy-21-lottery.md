@@ -73,6 +73,8 @@ n[(int)b] += b == Synergy.Union ? 1 : copies;
 
 ## 60%면 열 번도 꽤 자주 터질까?
 
+별이 올라가면 카드가 한 번 더 터질 확률도 같이 올라간다.
+
 ```csharp
 int uses = 1;
 while (uses < ButtonRules.MaxChain && cardRandom.Next(100) < ButtonRules.ChainChance[stars]) uses++;
