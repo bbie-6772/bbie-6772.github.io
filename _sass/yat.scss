@@ -46,6 +46,7 @@ $banner-background: rgba(0,0,0,0.8) !default;
 
 $on-palm:          600px !default;
 $on-laptop:        800px !default;
+$on-nav:           960px !default; // header menu folds before it reaches the site name
 
 // Use media queries like this:
 // @include media-query($on-palm) {

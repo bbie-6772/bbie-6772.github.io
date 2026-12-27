@@ -21,7 +21,7 @@ html {
           transition: 0.1s color;
         }
 
-        @include media-query($on-laptop) {
+        @include media-query($on-nav) {
           .page-link {
             color: $header-text-color;
           }
@@ -142,7 +142,7 @@ html {
     }
   }
 
-  @include media-query($on-laptop) {
+  @include media-query($on-nav) {
     position: absolute;
     top: 0;
     text-align: left;

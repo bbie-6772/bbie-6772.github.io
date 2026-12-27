@@ -5,7 +5,7 @@ html[data-theme="dark"]  {
   &[data-scroll-status='top'] {
     header.site-header-transparent {
       &.site-header {
-        @include media-query($on-laptop) {
+        @include media-query($on-nav) {
           .page-link {
             color: #f8f8f8;
           }
@@ -73,7 +73,7 @@ html[data-theme="dark"]  {
       background-color: #222 !important;
     }
 
-    @include media-query($on-laptop) {
+    @include media-query($on-nav) {
       .menu-icon > svg {
           fill: rgba($dark-text-color, 80%);
       }
