@@ -153,14 +153,14 @@ def check_body(body, offset, out):
             out("ERROR", dollar_lines[i + 1][0], "$$ 블록 뒤에 빈 줄이 필요하다 (없으면 뒷 문단과 한 덩어리가 된다)")
 
 
-def check_convention(fm, body, out):
+def check_convention(body, offset, out):
     # 제목 중복 후보만 알린다. 문체·소제목·요약 개수는 강제하지 않는다.
     in_fence = False
     for idx, line in enumerate(body):
         if FENCE.match(line):
             in_fence = not in_fence
         elif not in_fence and re.match(r"^# ", line):
-            out("WARN", idx + 1, "본문 h1이 front matter 제목과 중복되는지 확인한다")
+            out("WARN", idx + offset + 1, "본문 h1이 front matter 제목과 중복되는지 확인한다")
 
 
 def check_liquid(body, offset, out):
@@ -195,17 +195,17 @@ def check_liquid(body, offset, out):
         out("ERROR", raw_start, "Liquid raw 블록이 닫히지 않았다")
 
 
-def check_images(body, root, out):
+def check_images(body, offset, root, out):
     for idx, line in enumerate(body):
         if "TODO:이미지" in line:
-            out("ERROR", idx + 1, "이미지 자리표시자가 남아 있다 — 사용자에게 다시 요청하거나 그 대목을 덜어내라")
+            out("ERROR", idx + offset + 1, "이미지 자리표시자가 남아 있다 — 사용자에게 다시 요청하거나 그 대목을 덜어내라")
         for m in re.finditer(r"!\[[^\]]*\]\((/[^)\s]+)\)", line):
             rel = m.group(1).lstrip("/")
             full = os.path.join(root, rel)
             if not os.path.exists(full):
-                out("ERROR", idx + 1, f"이미지 파일이 없다: {m.group(1)}")
+                out("ERROR", idx + offset + 1, f"이미지 파일이 없다: {m.group(1)}")
             elif rel.endswith(".svg"):
-                check_svg(full, idx + 1, out)
+                check_svg(full, idx + offset + 1, out)
 
 
 def check_svg(path, line_no, out):
@@ -375,9 +375,9 @@ def lint(path, root):
     check_body(body, offset, out)
     if str(fm.get("render_with_liquid", "true")).lower() != "false":
         check_liquid(body, offset, out)
-    check_convention(fm, body, out)
+    check_convention(body, offset, out)
     check_slop(body, offset, out)
-    check_images(body, root, out)
+    check_images(body, offset, root, out)
     return sorted(found, key=lambda f: f[1])
 
 

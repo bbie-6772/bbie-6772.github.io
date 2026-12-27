@@ -12,6 +12,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-c", "import http.server as h,os; os.chdir('portfolio'); h.SimpleHTTPRequestHandler.extensions_map['.mjs']='text/javascript'; h.test(h.SimpleHTTPRequestHandler,h.ThreadingHTTPServer,port=4173)"],
       "port": 4173
+    },
+    {
+      "name": "review",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["scripts/review.py", "--no-open"],
+      "port": 4100
     }
   ]
 }

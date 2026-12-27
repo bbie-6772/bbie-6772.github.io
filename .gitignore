@@ -5,3 +5,6 @@ _site
 Gemfile.lock
 
 node_modules/
+
+# 글 검토 편집기의 확인 표시와 메모
+.review/

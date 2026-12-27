@@ -50,3 +50,9 @@ git config core.hooksPath .githooks
 ```
 
 오탐이면 `git commit --no-verify`로 넘긴다. 요청 없이 과거 글의 오류를 함께 고치지 않는다.
+
+## 검토 편집기
+
+저자는 글을 브라우저 편집기에서 검토한다. `python scripts/review.py`를 실행하면 `http://localhost:4100/`이 열린다. 고친 글은 `_posts` 파일에 바로 저장되고 커밋은 하지 않는다. 다른 워크트리에 있는 게시 전 글도 함께 나온다.
+
+"검토 메모 반영해 줘"라는 요청을 받으면 원래 저장소 폴더의 `.review/notes.json`을 읽는다. 글 파일명 아래 `memos`의 `quote`가 메모를 단 문단의 앞부분이고 `text`가 저자의 메모다. 반영한 메모는 그 목록에서 지운다. `ok`는 저자가 확인한 문단의 표시이므로 고치지 않는다.
