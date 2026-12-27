@@ -40,8 +40,9 @@ shelves.forEach((s, t) => {
   s.menu = section.querySelector('ul');
   s.items = [...s.menu.querySelectorAll('button')];
   s.jackets = [...$('#shelf').children[t].children];
-  s.head.onclick = () => select(t, s.pos);
-  s.items.forEach((el, k) => el.onclick = () => select(t, k));
+  s.head.onclick = event => pick(event, () => select(t, s.pos));
+  // 이미 고른 이름을 한 번 더 누르면 앨범을 연다.
+  s.items.forEach((el, k) => el.onclick = () => k === s.pos ? openAlbum(el) : select(t, k));
   s.jackets.forEach((el, k) => el.onclick = () => select(t, k));
 });
 
@@ -80,7 +81,6 @@ function revealSelection() {
 }
 
 function select(t, k, animate = true) {
-  if (!shelves[t]) return;
   const previous = shelves[t].pos, count = shelves[t].list.length;
   const down = Math.sign(t - tier), across = Math.sign(k - previous);
   tier = t;
@@ -126,9 +126,17 @@ calm.addEventListener('change', () => {
 });
 
 const move = by => select(tier, shelves[tier].pos + by);
-const climb = by => select(tier + by, shelves[tier + by]?.pos);
-$('#prev').onclick = () => move(-1);
-$('#next').onclick = () => move(1);
+const climb = by => {
+  const t = (tier + by + shelves.length) % shelves.length;
+  select(t, shelves[t].pos);
+};
+// 마우스로 고른 뒤 Enter를 누르면 화면의 안내대로 앨범이 열리게 초점을 재킷에 둔다.
+function pick(event, action) {
+  action();
+  if (event.detail) caseButton.focus({ preventScroll: true });
+}
+$('#prev').onclick = event => pick(event, () => move(-1));
+$('#next').onclick = event => pick(event, () => move(1));
 $('#bbie').onanimationend = () => $('#bbie').classList.remove('hop');
 
 let leave, opener;
@@ -230,8 +238,10 @@ room.addEventListener('click', e => {
 room.addEventListener('wheel', e => {
   if (e.ctrlKey || compact.matches || shop.offsetHeight > innerHeight) return;
   e.preventDefault();
-  if (e.timeStamp - lastWheel < 500 || Math.max(Math.abs(e.deltaY), Math.abs(e.deltaX)) < (e.deltaMode ? 1 : 8)) return;
+  // 트랙패드 관성까지 한 번의 동작으로 보고 한 칸만 옮긴다.
+  const sameGesture = e.timeStamp - lastWheel < 180;
   lastWheel = e.timeStamp;
+  if (sameGesture || Math.max(Math.abs(e.deltaY), Math.abs(e.deltaX)) < (e.deltaMode ? 1 : 8)) return;
   if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) move(Math.sign(e.deltaX));
   else climb(Math.sign(e.deltaY));
 }, { passive: false });

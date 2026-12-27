@@ -49,16 +49,16 @@
 .sc-route i{flex:1;position:relative;border-top:3px dotted var(--ink)}
 .sc-route i::before,.sc-route i::after{content:"";position:absolute;border:2px solid;border-radius:50%;height:10px;width:10px;background:var(--c0);top:-8px;left:0}
 .sc-route i::after{left:auto;right:0}
-.sc-day{display:flex;overflow:hidden;background:var(--wash);border:2px solid;border-radius:8px;margin:3cqw 0 2cqw}
+.sc-day{position:relative;display:flex;overflow:hidden;background:var(--wash);border:2px solid;border-radius:8px;margin:3cqw 0 2cqw}
 .sc-stay{display:flex;align-items:center;gap:12px;margin-top:15px;font-size:clamp(13px,3.2cqw,16px);font-weight:750}
 .sc-stay input{flex:1;min-width:0;accent-color:var(--green);cursor:pointer;min-height:36px}
 .sc-stay output{min-width:5.3em;text-align:right}
-.sc-stay:has(:disabled){color:#746b72}
-.sc-stay input:disabled{cursor:default}
 .sc-day b{min-width:0;overflow:hidden;white-space:nowrap;transition:width .65s cubic-bezier(.3,.8,.25,1);background:#ffb9ae;font-size:clamp(12px,3.25cqw,17px);line-height:2.7;width:0}
-.sc-day b:first-child{width:100%}
-[data-after="1"] .sc-day b{width:40.8333%;background:#79d4bf}
-[data-after="1"] .sc-day b:nth-child(2){width:18.3333%;background:#ffe19a}
+.sc-day::after{content:"";position:absolute;inset:0 auto 0 calc(var(--limit) - 3px);width:3px;background:linear-gradient(var(--ink) 24%,#0000 0 76%,var(--ink) 0);transition:left .65s cubic-bezier(.3,.8,.25,1)}
+.sc-trip .sc-range{position:relative;height:1.5em}
+.sc-trip .sc-range span:last-child{position:absolute;right:calc(100% - var(--limit));transition:right .65s cubic-bezier(.3,.8,.25,1)}
+[data-after="1"] .sc-day b{background:#79d4bf}
+.sc-trip .sc-day b:nth-child(2){background:#ffe19a}
 .sc-range,.sc-pipe{display:flex;align-items:center;justify-content:space-between;font-size:clamp(12px,3.4cqw,17px);font-weight:700}
 .sc-draw{width:78%;position:relative;aspect-ratio:620/384}
 .sc-draw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
@@ -75,4 +75,4 @@
 @keyframes sc-unpack{35%,65%{left:45%;transform:translateY(-6px) rotate(-8deg)}to{left:86%}}
 .sc-server .sc-value strong{font-size:8.8cqw}
 [data-after="1"] .sc-server .sc-bar i{width:81.21%}
-@media(max-width:900px){.pr-showcase{padding:20px 15px}.sc-note{min-height:6.1em}.sc-visual{min-height:145px}.sc-switch{margin-top:12px}}
+@media(max-width:900px){.pr-showcase{padding:20px 15px}.sc-note{min-height:6.1em}.sc-visual{min-height:145px}.sc-switch{margin-top:12px}.sc-switch button{padding-block:12px}}

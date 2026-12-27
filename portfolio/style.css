@@ -34,7 +34,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #shop nav h2 button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 15px;text-align:left;font:400 20px/1.2 var(--display);border-radius:30px;color:#d3d8e6}
 #shop nav h2 small{margin-left:auto;font:700 13px var(--mono)}
 #shop nav h2 button::after{content:"";width:7px;height:7px;margin:0 2px 3px 12px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .22s}
-#shop nav h2 button[aria-expanded=true]::after{transform:translateY(4px) rotate(225deg)}
+#shop nav h2 button[aria-expanded=true]{cursor:default}
+#shop nav h2 button[aria-expanded=true]::after{visibility:hidden}
 #shop nav h2 button:hover{color:white;background:#1c2435}
 #shop nav h2 button[aria-expanded=true]{background:var(--gold);color:var(--night)}
 #shop nav ul{margin:8px 0 15px 12px}
@@ -116,8 +117,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #caption{min-width:0;display:grid;gap:6px;line-height:1.4}
 #caption b{font-size:17px}
 #caption span{font-size:14px;color:#b4bcd2}
-#shop .skills{display:flex;flex-wrap:wrap;justify-content:end;gap:8px;margin-left:auto}
-#shop .skills li{border:1px solid #4c566f;padding:8px 13px;border-radius:36px;color:#dce6fb;font-size:14px;font-weight:600}
+/* 누를 수 없는 정보라 버튼처럼 보이는 테두리를 두지 않는다. */
+#shop .skills{display:flex;flex-wrap:wrap;justify-content:end;margin-left:auto}
+#shop .skills li{color:#dce6fb;font-size:14px;font-weight:600}
+#shop .skills li:not(:last-child)::after{content:"·";margin:0 9px;color:#7f8aa8}
 
 @media (min-width:741px) and (max-height:825px) {
   #shop #memos[data-count='5'] .memo span:last-child{display:none}
@@ -148,8 +151,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   #shop nav li button:focus-visible{outline-offset:-3px}
   #room{touch-action:pan-y pinch-zoom}
   #shop .play small{display:none}
-  #shop .skills li{padding:7px 9px;font-size:13px}
-  #shop .skills{gap:6px}
+  #shop .skills li{font-size:13px}
   #bbie{width:66px;height:66px}
 }
 @media (max-width:740px){

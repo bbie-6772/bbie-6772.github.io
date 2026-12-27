@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { albums, picks, sections } from '../portfolio/albums.mjs';
 import { covers, cover } from '../portfolio/covers.mjs';
 import { stories, scenePath } from '../portfolio/stories.mjs';
-import { readerMarkup, trackMarkup } from '../portfolio/reader.mjs';
+import { nextUnread, readerMarkup, trackMarkup } from '../portfolio/reader.mjs';
 import { showcase } from '../portfolio/showcase.mjs';
 
 const base = new URL('../portfolio/', import.meta.url);
@@ -63,6 +63,14 @@ test('41개 이야기에서 문장과 삽화를 한 장면씩 넘긴다', () => 
   }
   assert.equal(expected.length,124);
   assert.deepEqual(readdirSync(new URL('scenes/',base)).sort(),expected.sort());
+});
+
+test('이야기를 다 읽을 때까지 남은 이야기로, 그다음에는 다음 앨범으로 넘어간다', () => {
+  // 대표 이야기(3번)부터 읽어도 앞의 이야기를 건너뛰지 않는다.
+  const seen = new Set(), order = [];
+  for (let i = 2; i !== undefined; i = nextUnread(4, i, seen)) { seen.add(i); order.push(i); }
+  assert.deepEqual(order, [2, 3, 0, 1]);
+  assert.equal(nextUnread(1, 0, new Set([0])), undefined);
 });
 
 test('고객의 사정과 팀의 역할을 유지하고 공개하지 않는 자료를 제외한다', () => {
