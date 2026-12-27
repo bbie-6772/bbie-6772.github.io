@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 720 336" role="img" aria-labelledby="title">
+  <title id="title">상대 정보를 가리는 복사를 JSON에서 메모리로 바꾸면 변환이 세 번에서 한 번으로 준다</title>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-weight: 700; }
+  </style>
+  <rect width="720" height="336" rx="20" fill="#f4f7fb"/>
+  <text x="28" y="42" fill="#152f4d" font-size="23" text-anchor="start">한 사람에게 화면 데이터 한 장을 보낼 때</text>
+  <text x="28" y="84" fill="#a34f00" font-size="19" text-anchor="start">이전: JSON 변환 세 번</text>
+  <rect x="28" y="100" width="142" height="70" rx="12" fill="#fff" stroke="#b9c8d9" stroke-width="2"/>
+  <text x="99.0" y="131" fill="#152f4d" font-size="17" text-anchor="middle">전투 상태</text>
+  <text x="99.0" y="154" fill="#466484" font-size="15" text-anchor="middle">서버 메모리</text>
+  <path d="M176 135h16m-7 -7l7 7l-7 7" fill="none" stroke="#7a93ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="198" y="100" width="142" height="70" rx="12" fill="#fff" stroke="#d97706" stroke-width="3"/>
+  <text x="269.0" y="131" fill="#a34f00" font-size="17" text-anchor="middle">JSON으로 쓴다</text>
+  <text x="269.0" y="154" fill="#466484" font-size="15" text-anchor="middle">1번</text>
+  <path d="M346 135h16m-7 -7l7 7l-7 7" fill="none" stroke="#7a93ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="368" y="100" width="142" height="70" rx="12" fill="#fff" stroke="#d97706" stroke-width="3"/>
+  <text x="439.0" y="131" fill="#a34f00" font-size="17" text-anchor="middle">다시 읽는다</text>
+  <text x="439.0" y="154" fill="#466484" font-size="15" text-anchor="middle">2번 · 복사본</text>
+  <path d="M516 135h16m-7 -7l7 7l-7 7" fill="none" stroke="#7a93ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="538" y="100" width="142" height="70" rx="12" fill="#fff" stroke="#d97706" stroke-width="3"/>
+  <text x="609.0" y="131" fill="#a34f00" font-size="17" text-anchor="middle">가리고 쓴다</text>
+  <text x="609.0" y="154" fill="#466484" font-size="15" text-anchor="middle">3번 · 전송</text>
+  <text x="28" y="222" fill="#0b6b58" font-size="19" text-anchor="start">이후: JSON 변환 한 번</text>
+  <rect x="28" y="238" width="142" height="70" rx="12" fill="#fff" stroke="#b9c8d9" stroke-width="2"/>
+  <text x="99.0" y="269" fill="#152f4d" font-size="17" text-anchor="middle">전투 상태</text>
+  <text x="99.0" y="292" fill="#466484" font-size="15" text-anchor="middle">서버 메모리</text>
+  <path d="M176 273h16m-7 -7l7 7l-7 7" fill="none" stroke="#7a93ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="198" y="238" width="142" height="70" rx="12" fill="#fff" stroke="#0f8a72" stroke-width="3"/>
+  <text x="269.0" y="269" fill="#0b6b58" font-size="17" text-anchor="middle">바로 복사한다</text>
+  <text x="269.0" y="292" fill="#466484" font-size="15" text-anchor="middle">메모리 · 복사본</text>
+  <path d="M346 273h16m-7 -7l7 7l-7 7" fill="none" stroke="#7a93ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="368" y="238" width="142" height="70" rx="12" fill="#fff" stroke="#d97706" stroke-width="3"/>
+  <text x="439.0" y="269" fill="#a34f00" font-size="17" text-anchor="middle">가리고 쓴다</text>
+  <text x="439.0" y="292" fill="#466484" font-size="15" text-anchor="middle">1번 · 전송</text>
+</svg>

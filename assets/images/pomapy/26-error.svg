@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 720 336" role="img" aria-labelledby="title">
+  <title id="title">판 수가 50, 100, 384, 2400으로 늘면 50% 승률의 오차 범위가 좁아진다</title>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-weight: 700; }
+  </style>
+  <rect width="720" height="336" rx="20" fill="#f4f7fb"/>
+  <text x="28" y="42" fill="#152f4d" font-size="23" text-anchor="start">실제 승률이 50%일 때 나올 수 있는 범위</text>
+  <path d="M360 66V292" stroke="#96aeca" stroke-width="2" stroke-dasharray="5 6"/>
+  <rect x="152.1" y="73" width="415.8" height="30" rx="8" fill="#8ea6c0" opacity="0.6"/>
+  <text x="28" y="95" fill="#466484" font-size="20" text-anchor="start">50판</text>
+  <text x="142.110606331155" y="95" fill="#152f4d" font-size="18" text-anchor="end">36%</text>
+  <text x="577.8893936688451" y="95" fill="#152f4d" font-size="18" text-anchor="start">64%</text>
+  <rect x="213.0" y="125" width="294.0" height="30" rx="8" fill="#8ea6c0" opacity="0.6"/>
+  <text x="28" y="147" fill="#466484" font-size="20" text-anchor="start">100판</text>
+  <text x="203.00000000000006" y="147" fill="#152f4d" font-size="18" text-anchor="end">40%</text>
+  <text x="517.0" y="147" fill="#152f4d" font-size="18" text-anchor="start">60%</text>
+  <rect x="285.0" y="177" width="150.0" height="30" rx="8" fill="#0f8a72" opacity="1"/>
+  <text x="28" y="199" fill="#0f8a72" font-size="20" text-anchor="start">384판</text>
+  <text x="274.9843766272652" y="199" fill="#152f4d" font-size="18" text-anchor="end">45%</text>
+  <text x="445.0156233727348" y="199" fill="#152f4d" font-size="18" text-anchor="start">55%</text>
+  <rect x="330.0" y="229" width="60.0" height="30" rx="8" fill="#8ea6c0" opacity="0.6"/>
+  <text x="28" y="251" fill="#466484" font-size="20" text-anchor="start">2,400판</text>
+  <text x="319.9937506509061" y="251" fill="#152f4d" font-size="18" text-anchor="end">48%</text>
+  <text x="400.0062493490939" y="251" fill="#152f4d" font-size="18" text-anchor="start">52%</text>
+  <text x="360" y="316" fill="#466484" font-size="18" text-anchor="middle">50%</text>
+</svg>
