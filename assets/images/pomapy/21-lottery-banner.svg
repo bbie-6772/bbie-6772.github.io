@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title">
+  <title id="title">복권 한 장에서 시작하는 카드 연쇄</title>
+  <style>
+    @media (min-width: 651px) {
+      .art { transform: translate(66%, 0%); }
+    }
+    @media (max-width: 650px) {
+      .art { transform-origin: 0 50%; transform: translate(3%, 0%) scale(2.85); }
+    }
+    @media (max-width: 650px) and (min-height: 246px) {
+      .art { transform: translate(54%, 36%) scale(1.34); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".35">
+      <stop stop-color="#0b192f"/>
+      <stop offset=".54" stop-color="#132944"/>
+      <stop offset="1" stop-color="#195160"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.3" fill="#a3dbff" opacity=".17"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#night)"/>
+  <rect width="100%" height="100%" fill="url(#dots)"/>
+  <g class="art">
+    <svg width="33%" height="100%" viewBox="-260 -160 520 320" stroke-linejoin="round" stroke-linecap="round">
+      <g fill="none" stroke="#88e9ff" opacity=".22">
+        <ellipse rx="238" ry="95" transform="rotate(-14)"/>
+        <ellipse rx="238" ry="95" transform="rotate(14)" stroke-dasharray="5 8"/>
+        <circle r="144"/>
+      </g>
+      <g transform="rotate(-13)">
+        <g fill="none" stroke-width="6">
+          <path d="M-125 -85L-151 -116M-95 -90L-99 -109M-160 -75L-180 -84M147 75L171 99M121 89L128 111M175 61L199 67" stroke="#ffcc70"/>
+          <path d="M-176 50L-204 65M-192 24L-222 29M168 -51L194 -68M191 -27L215 -34" stroke="#54e1c2"/>
+        </g>
+        <path d="M-151 -65H151Q163 -65 163 -53V-14A22 22 0 0 0 163 30V67Q163 79 151 79H-151Q-163 79 -163 67V30A22 22 0 0 0 -163 -14V-53Q-163 -65 -151 -65Z" fill="#ba6f3b" stroke="#10233e" stroke-width="5"/>
+        <path d="M-151 -73H151Q163 -73 163 -61V-22A22 22 0 0 0 163 22V61Q163 73 151 73H-151Q-163 73 -163 61V22A22 22 0 0 0 -163 -22V-61Q-163 -73 -151 -73Z" fill="#ffcc70" stroke="#fff2ce" stroke-width="5"/>
+        <path d="M-146 -40V-57H146V-40M-146 40V57H146V40" fill="none" stroke="#bf7440" stroke-width="4"/>
+        <path d="M95 -50V50" stroke="#a4563a" stroke-width="5" stroke-dasharray="5 10"/>
+        <path d="M113 -22V22M123 -22V22" stroke="#a4563a" stroke-width="5"/>
+        <path d="M-114 0H-97M-105 -9V9M40 0H57M48 -9V9" stroke="#fff2ce" stroke-width="6"/>
+        <g transform="translate(-29 0)">
+          <path d="M0 -56L17 -19L56 -15L28 13L35 51L0 32L-35 51L-28 13L-56 -15L-17 -19Z" fill="#bf99ff" stroke="#10233e" stroke-width="7"/>
+          <path d="M0 -54L16 -18L53 -14L0 0Z" fill="#acf3ff"/>
+          <path d="M53 -14L27 12L33 49L0 0Z" fill="#54e1c2"/>
+          <path d="M33 49L0 31L-33 49L0 0Z" fill="#b381fa"/>
+          <path d="M-53 -14L-16 -18L0 -54L0 0Z" fill="#fff2ce"/>
+        </g>
+      </g>
+      <path transform="translate(-186 -57) scale(1.03)" d="M0 -23Q3 -3 20 0Q3 3 0 23Q-3 3 -20 0Q-3 -3 0 -23" fill="#54e1c2"/>
+      <path transform="translate(-25 -102) scale(0.7)" d="M0 -23Q3 -3 20 0Q3 3 0 23Q-3 3 -20 0Q-3 -3 0 -23" fill="#ffcc70"/>
+      <path transform="translate(110 -115) scale(0.6)" d="M0 -23Q3 -3 20 0Q3 3 0 23Q-3 3 -20 0Q-3 -3 0 -23" fill="#acf3ff"/>
+      <path transform="translate(200 61) scale(1.14)" d="M0 -23Q3 -3 20 0Q3 3 0 23Q-3 3 -20 0Q-3 -3 0 -23" fill="#bf99ff"/>
+      <path transform="translate(-83 115) scale(0.78)" d="M0 -23Q3 -3 20 0Q3 3 0 23Q-3 3 -20 0Q-3 -3 0 -23" fill="#acf3ff"/>
+      <path transform="translate(66 108) scale(0.43)" d="M0 -23Q3 -3 20 0Q3 3 0 23Q-3 3 -20 0Q-3 -3 0 -23" fill="#54e1c2"/>
+    </svg>
+  </g>
+</svg>

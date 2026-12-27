@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 720 319" role="img" aria-labelledby="title">
+  <title id="title">작전 한 문장을 해석할 때 걸린 평균 시간</title>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  </style>
+  <rect width="720" height="319" rx="20" fill="#f4f7fb"/>
+  <text x="32" y="43" fill="#152f4d" font-size="22" font-weight="700" text-anchor="start">같은 10문장  ·  개발 PC 평균</text>
+  <rect x="463" y="26" width="18" height="18" rx="4" fill="#2963af"/>
+  <text x="494" y="42" fill="#466484" font-size="19" font-weight="600" text-anchor="start">초안</text>
+  <rect x="574" y="26" width="18" height="18" rx="4" fill="#087670"/>
+  <text x="606" y="42" fill="#466484" font-size="19" font-weight="600" text-anchor="start">검토</text>
+  <text x="76" y="126" fill="#152f4d" font-size="21" font-weight="700" text-anchor="middle">기본 추론</text>
+  <rect x="145" y="86" width="190.39999999999998" height="64" rx="5" fill="#2963af"/>
+  <rect x="335.4" y="86" width="265.2" height="64" rx="5" fill="#087670"/>
+  <text x="240.2" y="127" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">2.8초</text>
+  <text x="468" y="127" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">3.9초</text>
+  <text x="614.5999999999999" y="127" fill="#152f4d" font-size="24" font-weight="700" text-anchor="start">6.7초</text>
+  <text x="76" y="220" fill="#152f4d" font-size="21" font-weight="700" text-anchor="middle">추론 끔</text>
+  <rect x="145" y="180" width="115.6" height="64" rx="5" fill="#2963af"/>
+  <rect x="260.6" y="180" width="95.19999999999999" height="64" rx="5" fill="#087670"/>
+  <text x="202.8" y="221" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">1.7초</text>
+  <text x="308.20000000000005" y="221" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">1.4초</text>
+  <text x="369.79999999999995" y="221" fill="#152f4d" font-size="24" font-weight="700" text-anchor="start">3.1초</text>
+  <path d="M145 267H621" fill="none" stroke="#c1cfdf" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+  <text x="145" y="295" fill="#466484" font-size="18" font-weight="500" text-anchor="middle">0</text>
+  <text x="213" y="295" fill="#466484" font-size="18" font-weight="500" text-anchor="middle">1</text>
+  <text x="281" y="295" fill="#466484" font-size="18" font-weight="500" text-anchor="middle">2</text>
+  <text x="349" y="295" fill="#466484" font-size="18" font-weight="500" text-anchor="middle">3</text>
+  <text x="417" y="295" fill="#466484" font-size="18" font-weight="500" text-anchor="middle">4</text>
+  <text x="485" y="295" fill="#466484" font-size="18" font-weight="500" text-anchor="middle">5</text>
+  <text x="553" y="295" fill="#466484" font-size="18" font-weight="500" text-anchor="middle">6</text>
+  <text x="621" y="295" fill="#466484" font-size="18" font-weight="500" text-anchor="middle">7초</text>
+</svg>

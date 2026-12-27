@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 720 316" role="img" aria-labelledby="title">
+  <title id="title">같은 PC에서 돌아가는 두 러너</title>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  </style>
+  <rect width="720" height="316" rx="20" fill="#f4f7fb"/>
+  <text x="101" y="42" fill="#466484" font-size="20" font-weight="700" text-anchor="middle">실행 요청</text>
+  <text x="359" y="42" fill="#152f4d" font-size="23" font-weight="700" text-anchor="middle">개발 PC</text>
+  <text x="613" y="42" fill="#152f4d" font-size="23" font-weight="700" text-anchor="middle">EC2</text>
+  <rect x="211" y="62" width="296" height="234" rx="17" fill="#e2eaf4"/>
+  <rect x="20" y="75" width="158" height="96" rx="12" fill="#dceafc"/>
+  <text x="99" y="116" fill="#2963af" font-size="24" font-weight="700" text-anchor="middle">GitHub</text>
+  <text x="99" y="146" fill="#2963af" font-size="20" font-weight="500" text-anchor="middle">Actions</text>
+  <path d="M186 123h29m-9 -8 9 8-9 8" fill="none" stroke="#2963af" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.3" />
+  <rect x="225" y="75" width="268" height="96" rx="12" fill="#fff"/>
+  <text x="359" y="115" fill="#2963af" font-size="25" font-weight="700" text-anchor="middle">Unity 에디터</text>
+  <text x="359" y="147" fill="#466484" font-size="21" font-weight="500" text-anchor="middle">전용 서버 + 웹 빌드</text>
+  <path d="M504 123h29m-9 -8 9 8-9 8" fill="none" stroke="#2963af" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.3" />
+  <rect x="543" y="75" width="157" height="96" rx="12" fill="#dceafc"/>
+  <text x="622" y="116" fill="#2963af" font-size="23" font-weight="700" text-anchor="middle">게임 서버</text>
+  <text x="622" y="146" fill="#2963af" font-size="19" font-weight="500" text-anchor="middle">WebGL</text>
+  <rect x="20" y="186" width="158" height="96" rx="12" fill="#d7f3ed"/>
+  <text x="99" y="227" fill="#087670" font-size="24" font-weight="700" text-anchor="middle">GitLab</text>
+  <text x="99" y="257" fill="#087670" font-size="20" font-weight="500" text-anchor="middle">Pipelines</text>
+  <path d="M186 234h29m-9 -8 9 8-9 8" fill="none" stroke="#087670" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.3" />
+  <rect x="225" y="186" width="268" height="96" rx="12" fill="#fff"/>
+  <text x="359" y="226" fill="#087670" font-size="25" font-weight="700" text-anchor="middle">Docker</text>
+  <text x="359" y="258" fill="#466484" font-size="21" font-weight="500" text-anchor="middle">Django 테스트</text>
+  <path d="M504 234h29m-9 -8 9 8-9 8" fill="none" stroke="#087670" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.3" />
+  <rect x="543" y="186" width="157" height="96" rx="12" fill="#d7f3ed"/>
+  <text x="622" y="227" fill="#087670" font-size="23" font-weight="700" text-anchor="middle">웹사이트</text>
+  <text x="622" y="257" fill="#087670" font-size="19" font-weight="500" text-anchor="middle">Django</text>
+</svg>

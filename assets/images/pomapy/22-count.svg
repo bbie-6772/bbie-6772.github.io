@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 720 333" role="img" aria-labelledby="title">
+  <title id="title">고양이의 특수기 적중 횟수. 경기 보고에 들어가는 값은 이번 경기의 3회다</title>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  </style>
+  <rect width="720" height="333" rx="20" fill="#f4f7fb"/>
+  <text x="31" y="45" fill="#152f4d" font-size="23" font-weight="700" text-anchor="start">저격수  ·  고양이로 특수기 8번 맞히기</text>
+  <rect x="32" y="77" width="75" height="65" rx="8" fill="#2963af"/>
+  <rect x="115" y="77" width="75" height="65" rx="8" fill="#2963af"/>
+  <rect x="198" y="77" width="75" height="65" rx="8" fill="#2963af"/>
+  <rect x="281" y="77" width="75" height="65" rx="8" fill="#2963af"/>
+  <rect x="364" y="77" width="75" height="65" rx="8" fill="#2963af"/>
+  <rect x="447" y="77" width="75" height="65" rx="8" fill="#087670"/>
+  <rect x="530" y="77" width="75" height="65" rx="8" fill="#087670"/>
+  <rect x="613" y="77" width="75" height="65" rx="8" fill="#7143ac"/>
+  <text x="69" y="119" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">1</text>
+  <text x="152" y="119" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">2</text>
+  <text x="235" y="119" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">3</text>
+  <text x="318" y="119" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">4</text>
+  <text x="401" y="119" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">5</text>
+  <text x="484" y="119" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">6</text>
+  <text x="567" y="119" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">7</text>
+  <text x="650" y="119" fill="#fff" font-size="25" font-weight="700" text-anchor="middle">8</text>
+  <text x="235" y="178" fill="#2963af" font-size="22" font-weight="700" text-anchor="middle">지난 경기까지  5</text>
+  <text x="526" y="178" fill="#087670" font-size="20" font-weight="700" text-anchor="middle">1라운드  2</text>
+  <text x="646" y="178" fill="#7143ac" font-size="18" font-weight="700" text-anchor="middle">2라운드  1</text>
+  <path d="M447 195v12h241v-12M567 207v22m-7-7 7 7 7-7" fill="none" stroke="#087670" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+  <rect x="32" y="244" width="407" height="61" rx="12" fill="#dceafc"/>
+  <text x="235" y="283" fill="#2963af" font-size="22" font-weight="700" text-anchor="middle">전투 중 표시     5 + 2 + 1 = 8</text>
+  <rect x="447" y="244" width="241" height="61" rx="12" fill="#d7f3ed"/>
+  <text x="567" y="283" fill="#087670" font-size="20" font-weight="700" text-anchor="middle">경기 보고     2 + 1 = 3</text>
+</svg>
