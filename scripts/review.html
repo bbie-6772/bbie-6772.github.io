@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;
-  --paper:light-dark(#fff,#191a1d);--desk:light-dark(#efefed,#101113);--ink:light-dark(#17181b,#ecebe7);--soft:light-dark(#62646b,#a0a2a9);
-  --line:light-dark(#dadad6,#303238);--idle:light-dark(#c4c5c3,#4a4c53);
+  --paper:light-dark(#fff,#191a1d);--desk:light-dark(#f1f1ef,#101113);--ink:light-dark(#17181b,#ecebe7);--soft:light-dark(#5d5f66,#a0a2a9);
+  --line:light-dark(#dadad6,#303238);
   --red:light-dark(#c8231a,#ff8376);--redwash:light-dark(#fde3e0,#51241f);--blue:light-dark(#1b4bcb,#9dbaff);--bluewash:light-dark(#dfe8ff,#21305c)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -19,66 +19,54 @@ button,select,input,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-h1,h2,h3,p,ul{margin:0}
-.btn{border:1px solid var(--line);border-radius:6px;min-height:36px;padding:0 14px;background:var(--paper);white-space:nowrap}
+h1,h2,h3,p,ul,ol{margin:0}
+.btn{border:1px solid var(--line);border-radius:6px;min-height:38px;padding:0 14px;background:var(--paper);white-space:nowrap}
 .btn:hover{border-color:var(--ink)}
 .btn.main{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.lnk{text-decoration:underline;text-underline-offset:3px;color:var(--soft);font-size:14px}.lnk:hover{color:var(--ink)}
 
 /* 글 목록 */
-#home{max-width:1040px;margin:auto;padding:48px 24px 96px}
+#home{max-width:960px;margin:auto;padding:48px 24px 96px}
 #home h1{font-size:36px;line-height:1.15;font-weight:750;letter-spacing:-.02em}
-#home h2{font-size:18px;margin:40px 0 8px}
+#home h2{font-size:18px;margin:44px 0 8px}
 #home .none{color:var(--soft);margin-top:8px}
-.find{display:flex;gap:8px;margin:40px 0 8px}
+#home .lead{color:var(--soft);margin-top:12px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:44px 0 12px}#home .top h2{margin:0}
+.ttl{padding:14px 0;border-top:1px solid var(--line)}.ttl a{font-weight:600;text-decoration:none}.ttl a:hover{text-decoration:underline;text-underline-offset:4px}
+.ttl p{font-size:15px;color:var(--soft)}.ttl span{color:var(--ink)}
+.find{display:flex;gap:8px;margin:8px 0}
 .find input,.find select{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:0 12px}
 .find input{flex:1}.find select{max-width:45%}
 .row{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
 .row:hover b{text-decoration:underline;text-underline-offset:4px}
 .row b{font-weight:600}.row small{display:block;color:var(--soft);font-size:14px}
-.row time,.row .st{color:var(--soft);font-size:14px;line-height:26px}
-.row .st b{color:var(--red)}
-.big .row{padding:20px 0}.big .row b{font-size:20px;line-height:1.35}
+.row time,.row .st{color:var(--soft);font-size:14px;line-height:26px;text-align:right}.row time{text-align:left}
+.row .st i{font-style:normal;color:var(--blue)}
 
 /* 편집 화면 */
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px 12px;padding:10px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
 header .name{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#status{color:var(--soft);font-size:14px;white-space:nowrap}#status.bad{color:var(--red)}
-.tabs{display:flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
-.tabs button{padding:0 16px;height:34px}.tabs [aria-selected=true]{background:var(--ink);color:var(--paper)}
-#work{display:grid;grid-template-columns:264px minmax(0,1fr) 320px}
-#rail,#panel{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;background:var(--desk);padding:20px 16px 40px}
-#mid{padding:32px clamp(16px,4vw,56px) 50vh}
-#mid>div{max-width:760px;margin:auto}
+#status{color:var(--soft);font-size:14px}#status.bad{color:var(--red)}
+#work{display:grid;grid-template-columns:270px minmax(0,1fr)}
+#rail{position:sticky;top:59px;height:calc(100vh - 59px);overflow:auto;padding:22px 20px 40px}
+#rail{border-right:1px solid var(--line)}
+#mid{padding:28px clamp(18px,4vw,56px) 50vh}
+#doc,#err{max-width:720px;margin:auto}
+#toc{display:none}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--redwash);padding:12px 20px}.bar span{flex:1 1 260px}
 
-/* 글의 모양: 높은 칸은 그림, 낮은 칸은 글, 진한 칸은 확인함 */
-.strip{display:flex;align-items:end;gap:2px;height:22px}
-.strip i{height:7px;background:var(--idle);border-bottom:0 solid;min-width:4px;cursor:pointer}
-.strip .img{height:20px}.strip .hard{height:13px}
-.strip .done{background:var(--ink)}
-.strip .blue{background:var(--blue)}.strip .red{background:var(--red)}
-#rail .sec{display:block;width:100%;padding:9px 10px 10px;border-radius:6px;font-size:14.5px;line-height:1.4}
-#rail .sec:hover{background:light-dark(#e4e4e1,#1d1f22)}
-#rail .on{background:var(--paper)!important;font-weight:650}
-#rail .strip{margin-top:6px}
-.hint{color:var(--soft);font-size:13px;line-height:1.55;margin:16px 10px 0}
-
 /* 흐름 */
-.fsec{display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:4px 28px;padding:24px 0 26px;border-top:1px solid var(--line)}
-.fsec>.top{grid-column:1/-1;display:flex;align-items:baseline;gap:12px}
-.fsec h2{flex:1;font-size:21px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
-.fsec h2 button:hover{text-decoration:underline;text-underline-offset:4px}
-.fsec .cnt{color:var(--soft);font-size:14px;white-space:nowrap}
-.mv{width:32px;height:32px;border-radius:6px;text-align:center;color:var(--soft)}.mv:hover{background:var(--desk);color:var(--ink)}
-.line{display:block;width:100%;padding:3px 0;font-size:17px;line-height:1.7}.line:hover{color:var(--blue)}
-.gap{display:block;color:var(--soft);font-size:14px;padding:2px 0 2px 14px;border-left:2px solid var(--line);margin:4px 0}
-.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-content:start}
-.thumbs img{width:100%;max-height:130px;object-fit:cover;object-position:top;border-radius:3px;display:block;background:var(--desk)}
-.thumbs button:first-child:nth-last-child(odd){grid-column:1/-1}
-.thumbs span{color:var(--soft);font-size:13px;grid-column:1/-1}
+#rail p{color:var(--soft);font-size:13.5px;line-height:1.55;margin-bottom:12px}
+#rail button{display:block;width:100%;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--soft)}
+#rail button b{display:block;color:var(--ink);font-weight:600;font-size:15px;line-height:1.4;margin-bottom:2px}
+#rail button span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#rail button:hover b,#rail .on b{color:var(--blue)}
 
 /* 본문 */
-.blk{position:relative;margin:0 -52px 0 -44px;padding:5px 52px 5px 44px;border-radius:6px}
+.blk{position:relative;margin:0 -46px 0 -18px;padding:5px 46px 5px 18px}
+.blk.new::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;background:var(--blue)}
+.was>div{display:flex;gap:14px;align-items:baseline;margin-top:6px;color:var(--soft);font-size:14.5px;line-height:1.6}.was>div>:first-child{flex:1}
+.was b{font-weight:600;color:var(--blue);margin-right:8px}.was p{white-space:pre-wrap;margin-top:4px}.was summary{cursor:pointer}.was .lnk{flex:none;color:var(--ink)}
 .txt{font-size:17px;line-height:1.78;cursor:text}
 .txt>*{margin:0}.txt img,.txt video{max-width:100%;height:auto}
 .txt img{cursor:zoom-in;display:block}
@@ -88,51 +76,34 @@ header .name{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-over
 .txt code{font-family:"D2Coding",Consolas,"Pretendard Variable","Malgun Gothic",monospace;font-size:.88em;background:var(--desk);padding:1px 5px;border-radius:4px}.txt pre code{padding:0;font-size:1em}
 .txt table{display:block;overflow-x:auto;border-collapse:collapse;font-size:15px}.txt th,.txt td{border:1px solid var(--line);padding:7px 12px}
 .txt .math{overflow-x:auto}
-.blk:hover,.cur{background:light-dark(#f7f7f5,#202226)}
-.chk{position:absolute;left:10px;top:10px;width:22px;height:22px;border:1.5px solid var(--idle);border-radius:50%;color:transparent;display:grid;place-items:center}
-.chk:hover{border-color:var(--ink);color:var(--idle)}.chk[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.side{position:absolute;right:8px;top:6px;display:grid;gap:2px;opacity:0}
-.blk:hover .side,.cur .side,.blk:focus-within .side{opacity:1}@media(hover:none){.side{opacity:1}}
-.side button{width:34px;height:30px;border-radius:6px;display:grid;place-items:center;color:var(--soft)}.side button:hover{background:var(--line);color:var(--ink)}
-.t-fm .txt{padding-bottom:20px}.t-fm .ban{height:120px;border-radius:6px;background-size:cover;background-position:center;margin-bottom:20px}
+.blk:hover{background:light-dark(#f7f7f5,#202226)}
+.side{position:absolute;right:6px;top:5px;opacity:0}
+.blk:hover .side,.blk:focus-within .side{opacity:1}@media(hover:none){.side{opacity:1}}
+.side button{width:34px;height:32px;border-radius:6px;display:grid;place-items:center;color:var(--soft)}.side button:hover{background:var(--line);color:var(--ink)}
+.t-fm .txt{padding-bottom:20px}.t-fm .ban{height:110px;border-radius:6px;background-size:cover;background-position:center;margin-bottom:20px}
 .t-fm h1{font-size:32px;line-height:1.25;letter-spacing:-.02em;margin:0}.t-fm p{color:var(--soft);font-size:17px}.t-fm small{color:var(--soft);font-size:14px}
 .edit textarea,.memo textarea{width:100%;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);padding:10px 12px;font-size:17px;line-height:1.78;resize:none;display:block;overflow:hidden}
 .t-fm .edit textarea,.t-code .edit textarea,.t-table .edit textarea,.t-img .edit textarea,.t-html .edit textarea{font:14px/1.6 "D2Coding",Consolas,"Pretendard Variable","Malgun Gothic",monospace;overflow:auto;max-height:70vh}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.acts span{color:var(--soft);font-size:13px}
 .memo{margin-top:8px;color:var(--red);font-size:15.5px;line-height:1.6;display:flex;gap:12px;align-items:baseline}
-.memo p{flex:1;white-space:pre-wrap}.memo button:not(.btn){font-size:14px;text-decoration:underline;text-underline-offset:3px;flex:none}
+.memo p{flex:1;white-space:pre-wrap}.memo .lnk{flex:none;color:inherit}
 .memo.form{display:block}.memo textarea{border-color:var(--red);font-size:16px;color:var(--ink)}
-.secok{display:block;margin:14px 0 0;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:4px}.secok:hover{color:var(--ink)}
 .flash{animation:flash 1.4s}@keyframes flash{0%,50%{background:var(--bluewash)}}
-::highlight(red){background:var(--redwash);text-decoration:underline 2px var(--red)}
-::highlight(blue){background:var(--bluewash);text-decoration:underline 2px var(--blue)}
+::highlight(new){background:var(--bluewash)}
 
-/* 볼 것 */
-#panel h2{font-size:17px}#panel .prog{height:6px;background:var(--line);margin:10px 0 4px}#panel .prog i{display:block;height:100%;background:var(--ink)}
-#panel>small{color:var(--soft);font-size:14px}
-#panel h3{font-size:15px;margin:26px 0 2px;display:flex;justify-content:space-between}
-#panel h3.r,#panel h3.r+p{color:var(--red)}#panel h3.b{color:var(--blue)}
-#panel h3+p{font-size:13.5px;color:var(--soft)!important;line-height:1.5;margin-bottom:4px}
-#panel li button{display:block;width:100%;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
-#panel li button:hover{color:var(--blue)}#panel li small{display:block;color:var(--soft);font-size:13.5px}
-#panel ul{list-style:none;padding:0}
-#panel .q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.err{background:var(--redwash);border-radius:6px;padding:12px 14px;margin-bottom:18px;font-size:14.5px}.err button{display:block;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:6px;display:flex;gap:16px;z-index:9;max-width:calc(100vw - 32px)}
 #toast button{text-decoration:underline;text-underline-offset:3px;flex:none}
 dialog{border:0;border-radius:8px;background:var(--paper);color:var(--ink);padding:24px;width:min(680px,calc(100vw - 32px))}dialog::backdrop{background:#000a}
 dialog h2{font-size:20px;margin-bottom:4px}dialog p{color:var(--soft);font-size:15px}
 dialog textarea{width:100%;height:300px;margin:14px 0;border:1px solid var(--line);border-radius:6px;background:var(--desk);padding:12px;font-size:15px}
 #zoom{width:auto;max-width:96vw;padding:0;background:none}#zoom img{display:block;max-width:96vw;max-height:92vh;cursor:zoom-out}
-#see{display:none}
-@media(max-width:1240px){#work{grid-template-columns:minmax(0,1fr) 288px}#rail{display:none}}
-@media(max-width:860px){
-  #work{grid-template-columns:minmax(0,1fr)}#see{display:block}
-  #panel{position:fixed;right:0;top:57px;width:min(340px,100vw);z-index:4;display:none;border-left:1px solid var(--line)}#panel.open{display:block}
-  header{padding-inline:12px}header .name{display:none}header .tabs{order:-1}#back{order:-2}#status{flex:1;text-align:right;white-space:normal}.secok{margin-left:26px}
-  .blk{margin-inline:-12px -12px;padding-inline:38px 44px}.chk{left:6px}
-}
-@media(max-width:600px){#undo,#status:not(.bad){display:none}header{flex-wrap:wrap}header .tabs{margin-right:auto}.fsec{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(3,1fr)}.thumbs button:first-child:nth-last-child(odd){grid-column:auto}
-  .row{grid-template-columns:minmax(0,1fr) auto}.row time{grid-column:1/-1}.btn,.tabs button{padding-inline:10px}#home{padding:28px 16px}}
+@media(max-width:1080px){#work{grid-template-columns:minmax(0,1fr)}#toc{display:block}
+  #rail{display:none;position:fixed;left:0;top:59px;width:min(320px,100vw);z-index:4;background:var(--paper)}#rail.open{display:block}}
+@media(max-width:860px){header{padding-inline:12px;flex-wrap:wrap}header .name{display:none}#status{flex:1;text-align:right}
+  .blk{margin-inline:-14px;padding-inline:14px 40px}
+  .row{grid-template-columns:minmax(0,1fr) auto}.row time{grid-column:1/-1}#home{padding:28px 16px}}
+@media(max-width:560px){#undo{display:none}.btn{padding-inline:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -140,18 +111,18 @@ dialog textarea{width:100%;height:300px;margin:14px 0;border:1px solid var(--lin
 <main id="home" hidden></main>
 <div id="ed" hidden>
   <header>
-    <button class="btn" id="back">글 목록</button>
+    <button class="btn" id="back">글 목록</button><button class="btn" id="toc">흐름</button>
     <span class="name"></span><span id="status" role="status"></span>
-    <div class="tabs" role="tablist"><button role="tab" data-tab="flow">흐름</button><button role="tab" data-tab="doc">본문</button></div>
+    <button class="btn" id="hop" title="다음 바뀐 곳으로"></button>
     <button class="btn" id="undo" title="Ctrl+Z">되돌리기</button>
-    <button class="btn" id="see">볼 것</button>
-    <button class="btn main" id="hand">메모 넘기기</button>
+    <button class="btn" id="hand">Claude에게 맡긴 것</button>
+    <button class="btn main" id="done"></button>
   </header>
-  <div class="bar" id="conflict" hidden><span>이 글이 다른 곳에서도 바뀌어서 방금 고친 내용을 저장하지 않았습니다.</span><button class="btn" data-c="theirs">바뀐 글 불러오기</button><button class="btn main" data-c="mine">내 것으로 저장</button></div>
-  <div id="work"><nav id="rail" aria-label="절 목록"></nav><main id="mid"><div id="flow"></div><div id="doc"></div></main><aside id="panel" aria-label="볼 것"></aside></div>
+  <div class="bar" id="conflict" hidden><span>방금 고친 문단을 Claude나 다른 편집기도 고쳤습니다. 아직 저장하지 않았습니다.</span><button class="btn" data-c="theirs">내 수정을 버리고 바뀐 글 보기</button><button class="btn main" data-c="mine">내가 고친 글로 저장</button></div>
+  <div id="work"><nav id="rail" aria-label="글의 흐름"></nav><main id="mid"><div id="err"></div><div id="doc"></div></main></div>
 </div>
 <div id="toast" role="status" hidden></div>
-<dialog id="give"><h2>클로드에게 메모 넘기기</h2><p>복사해서 대화창에 붙여 넣으면 됩니다. 이 저장소에서 일하는 클로드라면 "검토 메모 반영해 줘"라고만 해도 메모 파일을 읽을 수 있습니다.</p><textarea></textarea><div class="acts"><button class="btn main" id="copy">복사</button><button class="btn" data-close>닫기</button></div></dialog>
+<dialog id="give"><h2>Claude에게 맡긴 것</h2><p>복사해서 대화창에 붙여 넣으세요. 이 저장소에서 일하는 Claude라면 "검토 메모 반영해 줘"라고만 해도 됩니다.</p><textarea></textarea><div class="acts"><button class="btn main" id="copy">복사</button><button class="btn" data-close>닫기</button></div></dialog>
 <dialog id="zoom"><img alt=""></dialog>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
 <script>{
@@ -162,12 +133,14 @@ const api=async(path,body)=>{
   if(!r.ok)throw Object.assign(new Error(d.error),{code:r.status});return d}
 const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of s){const n=c.codePointAt(0);a=Math.imul(a^n,2654435761);b=Math.imul(b^n,1597334677)}return(a>>>0).toString(36)+(b>>>0).toString(36)}
 const svg=d=>`<svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
-const CHECK=svg('M3.5 8.5 6.5 11.5 12.5 5'),PEN=svg('M3 13l.7-2.9L11 2.8 13.2 5 5.9 12.3z'),NOTE=svg('M2.5 3h11v8H7.5L4.5 13.5V11h-2z')
+const PEN=svg('M3 13l.7-2.9L11 2.8 13.2 5 5.9 12.3z'),NOTE=svg('M2.5 3h11v8H7.5L4.5 13.5V11h-2z')
 
 let S=null,posts=[],timer
 const toast=(m,label,fn)=>{const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>`+(label?`<button>${esc(label)}</button>`:'');t.hidden=false
   if(label)$('button',t).onclick=()=>{t.hidden=true;fn()};clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,label?7000:3500)}
 const status=(m,bad)=>{const s=$('#status');s.textContent=m;s.classList.toggle('bad',!!bad)}
+const where=()=>status(S.base==null?'이 컴퓨터에 저장됨. 블로그에는 아직 없는 글':S.text===S.base?'블로그에 올라간 글과 같음':'이 컴퓨터에 저장됨. 블로그에는 아직 안 올라감')
+const post=(P=S)=>api(`/api/post?w=${encodeURIComponent(P.w)}&name=${encodeURIComponent(P.name)}`)
 
 /* ---------- 글을 줄 범위가 있는 덩어리로 나눈다. 고칠 때는 그 줄만 바꿔 나머지는 그대로 둔다 ---------- */
 const FENCE=/^\s*(```|~~~)/,WRAP=/^<(div|details|table|figure|video|center|section)\b/i
@@ -212,219 +185,230 @@ function draw(b,el){
   for(const n of $$('[src],[href]',el))for(const k of['src','href'])if(n.hasAttribute(k))n.setAttribute(k,local(n.getAttribute(k)))
 }
 
-/* ---------- 볼 것 찾기 ---------- */
-// 기준은 최근 글 65편의 문장 4,701개로 쟀다. 95%가 81자 이하이고, 같은 어미 3연속은 3편에만 있었다.
-const LONG=90,GAP=6
-// 저자가 초안에서 되풀이해 지운 표현 (.claude/skills/blog-post/voice.md)
-const WORDS=[[/(^|\s)(결국|포인트는|딱|실제로)(?=\s|,)/,'짚어 주는 말'],[/^근데\s/,'문장 첫머리 "근데"'],[/(인 셈이다|라는 뜻이다|하는 자리다)[.!]?$/,'교훈을 정리하는 마무리'],[/(더라|거든|잖아)[.!?]*$/,'구어 어미']]
-// AI가 저자의 생각을 지어내기 쉬운 자리다
-const MINE=/(^|\s)(나는|나도|내가|나한테|내게)(\s|$)|싶었|싶다|것 같|느꼈|느낌이|기억에|뿌듯|재밌|재미있었|아쉬|좋았|놀랐|걱정|신경 쓰/
+
+/* ---------- 바뀐 곳 찾기. 저자가 마지막으로 받아들인 글과 지금 글을 문단끼리 비교한다 ---------- */
 const rangeOf=(el,a,b)=>{const r=document.createRange(),w=document.createTreeWalker(el,4);let n,p=0,on=0;while(n=w.nextNode()){const e=p+n.length;if(!on&&a<e){r.setStart(n,a-p);on=1}if(on&&b<=e){r.setEnd(n,b-p);break}p=e}return r}
-function sentences(b){
-  if(b.sents)return b.sents
-  const els=b.type==='list'?$$('li',b.txt).filter(l=>!$('li',l)):b.type==='p'||b.type==='quote'?[b.txt]:[]
-  return b.sents=els.flatMap(el=>[...el.textContent.matchAll(/\S[\s\S]*?(?:[.!?]+[)"'”’]*(?=\s|$)|$)/g)].map(m=>({t:m[0].trim().replace(/\s+/g,' '),el,a:m.index,z:m.index+m[0].trimEnd().length})))
+const first=b=>{const t=b.txt.textContent.trim();return['p','list','quote'].includes(b.type)?(t.match(/^[\s\S]*?[.!?]+[)"'”’]*(?=\s|$)/)||[t])[0]:''}
+const bare=s=>s.replace(/[^가-힣a-z0-9]/gi,'')
+function alike(a,b){ // 두 글이 얼마나 겹치는지(0~1). 두 글자씩 잘라 센다
+  a=bare(a);b=bare(b);if(a.length<2||b.length<2)return a===b?1:0
+  const m=new Map;for(let i=1;i<a.length;i++){const g=a[i-1]+a[i];m.set(g,(m.get(g)||0)+1)}
+  let n=0;for(let i=1;i<b.length;i++){const g=b[i-1]+b[i],c=m.get(g);if(c){n++;m.set(g,c-1)}}return 2*n/(a.length+b.length-2)}
+const level=b=>b.src.match(/^\s*#+/)[0].trim().length
+function sections(B){ // 가장 큰 제목마다 한 절
+  const top=Math.min(...B.filter(b=>b.type==='h').map(level)),out=[]
+  B.forEach((b,i)=>{if(b.type==='fm')return;const head=b.type==='h'&&level(b)===top
+    if(head||!out.length)out.push({title:head?b.src.replace(/^\s*#+\s*/,'').replace(/[*_`]/g,'').trim():'첫머리',head,at:i,list:[]});out.at(-1).list.push(i)})
+  return out}
+function compare(A,B){ // {i,old}: 바뀜, {i}: 새 문단, {gone,at,old}: at번째 문단 앞에서 빠짐
+  const out=[],n=A.length,m=B.length,T=Array.from({length:n+1},()=>new Uint16Array(m+1))
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=A[i].key===B[j].key?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1])
+  let i=0,j=0,del=[],ins=[]
+  const flush=()=>{
+    const pair=new Map,left=new Set(ins)
+    for(const d of del){let best=.3,hit;for(const x of left){const v=alike(d.src,B[x].src);if(v>best){best=v;hit=x}}if(hit!=null){pair.set(hit,d);left.delete(hit)}}
+    let rest=del.filter(d=>![...pair.values()].includes(d));for(const x of [...left]){const d=rest.find(d=>d.type===B[x].type);if(d){pair.set(x,d);rest=rest.filter(r=>r!==d)}}
+    for(const x of ins)out.push({i:x,old:pair.get(x)})
+    for(const d of rest)out.push({i:Math.max(0,j-1),at:j,old:d,gone:true})
+    del=[];ins=[]}
+  while(i<n||j<m){
+    if(i<n&&j<m&&A[i].key===B[j].key){flush();i++;j++}
+    else if(j<m&&(i>=n||T[i][j+1]>=T[i+1][j]))ins.push(j++)
+    else del.push(A[i++])}
+  flush();return out
 }
-function analyse(){
-  const F=[],flag=(kind,i,q,why,ss=[])=>F.push({kind,i,q,why,ss})
-  for(const l of S.lint){const i=Math.max(0,S.blocks.findIndex(b=>b.a<l.line&&l.line<=b.b));flag(l.level==='ERROR'?'err':'style',i,'',l.msg.replace(/^문체 후보: /,''))}
-  let run=[],texts=[],closing=false
-  const flush=()=>{if(texts.length>=GAP)flag('style',texts[0],'',`그림이나 코드 없이 문단 ${texts.length}개가 이어집니다`);texts=[]}
-  S.blocks.forEach((b,i)=>{
-    if(b.type==='h'){run=[];flush();closing=/소감|한줄 ?평|회고|마무리/.test(b.src);return}
-    if(!['p','list','quote'].includes(b.type)){if(b.type!=='fm')flush();return}
-    texts.push(i)
-    for(const s of sentences(b)){
-      if(b.type==='quote')continue
-      const e=/[.!?]$/.test(s.t)?s.t.replace(/[^가-힣]/g,'').slice(-2):''
-      if(e&&run.length&&run[0].e===e)run.push({s,e,i});else run=e?[{s,e,i}]:[]
-      if(run.length===3)flag('style',run[0].i,run[0].s.t,`"${e}."로 끝나는 문장이 이어집니다`,run.map(r=>r.s));else if(run.length>3)F.findLast(f=>f.why.includes('이어집니다')&&f.ss.length).ss.push(s)
-      if(s.t.length>LONG)flag('style',i,s.t,`${s.t.length}자. 한 문장이 깁니다`,[s])
-      for(const[re,why]of WORDS)if(re.test(s.t))flag('style',i,s.t,why,[s])
-      if(closing||MINE.test(s.t))flag('mine',i,s.t,'',[s])
-    }
-  })
-  flush()
-  S.flags=F.filter(f=>f.kind==='err'||!isOk(S.blocks[f.i]))
-}
-const isOk=b=>S.notes.ok.includes(b.key),memosOf=b=>S.notes.memos.filter(m=>m.key===b.key)
+const accepted=p=>p.notes.read??p.base // null이면 아직 한 번도 안 읽은 새 글
+const changesOf=(p,B=parse(p.text))=>{const r=accepted(p);return r==null||r===p.text?[]:compare(parse(r),B)}
+// 아직 안 본 변경만 이전 글로 되돌린 글. 저자가 직접 고친 문단은 그대로 남으므로 다시 묻지 않는다
+function without(text,B,list){
+  const L=text.split('\n'),at=c=>c.gone?c.at*2:c.i*2+1
+  for(const c of list.map((c,n)=>({c,n})).sort((x,y)=>at(y.c)-at(x.c)||y.n-x.n).map(x=>x.c)){
+    if(c.gone)L.splice(B[c.at]?.a??L.length,0,...c.old.src.split('\n'),'')
+    else{const{a,b}=B[c.i];c.old?L.splice(a,b-a,...c.old.src.split('\n')):L.splice(a,b-a+(L[b]===''))}}
+  return L.join('\n')}
+const memosOf=b=>S.notes.memos.filter(m=>m.key===b.key)
+const plain=t=>t.replace(/\[([^\]]*)\]\([^)]*\)(\{:[^}]*\})?/g,'$1').replace(/\*\*|`/g,'').replace(/^#+\s*/,'')
+// 바뀐 제목은 [이름, 전, 후]로 풀어 쓴다
+const NAMES={title:'제목',subtitle:'부제',category:'카테고리',tags:'태그',image:'배너'}
+const fields=(a,b)=>{const x=meta(a),y=meta(b);return Object.keys(NAMES).filter(k=>x[k]!==y[k]).map(k=>[NAMES[k],x[k],y[k]])}
 
 /* ---------- 그리기 ---------- */
 let cache=new Map
 function makeEl(b){
   const el=document.createElement('div');el.className=`blk t-${b.type}`
-  el.innerHTML=`<button class="chk" data-act="ok">${CHECK}</button><div class="txt"></div><div class="memos"></div><div class="side"><button data-act="memo" aria-label="메모" title="메모 (M)">${NOTE}</button><button data-act="edit" aria-label="고치기" title="고치기 (E)">${PEN}</button></div>`
+  el.innerHTML=`<div class="txt"></div><div class="was"></div><div class="memos"></div><div class="side"><button data-act="memo" aria-label="Claude에게 맡기기" title="Claude에게 맡기기">${NOTE}</button>${b.type==='img'?`<button data-act="edit" aria-label="고치기" title="고치기">${PEN}</button>`:''}</div>`
   draw(b,$('.txt',el));return el}
 function render(){
   const y=scrollY,next=new Map;S.blocks=parse(S.text)
   for(const b of S.blocks){b.el=cache.get(b.key)?.pop()||makeEl(b);b.txt=$('.txt',b.el);(next.get(b.key)||next.set(b.key,[]).get(b.key)).push(b.el)}
-  cache=next;S.blocks.forEach((b,i)=>b.el.dataset.i=i)
-  const top=Math.min(...S.blocks.filter(b=>b.type==='h').map(b=>b.src.match(/^\s*#+/)[0].trim().length))
-  S.secs=[];S.blocks.forEach((b,i)=>{if(b.type==='fm')return
-    const head=b.type==='h'&&b.src.match(/^\s*#+/)[0].trim().length===top
-    if(head||!S.secs.length)S.secs.push({title:head?b.txt.textContent.trim():'첫머리',at:i,list:[]});S.secs.at(-1).list.push(i)})
-  const kids=S.blocks[0]?.type==='fm'?[S.blocks[0].el]:[]
-  S.secs.forEach((s,k)=>{kids.push(...s.list.map(i=>S.blocks[i].el));const b=document.createElement('button');b.className='secok';b.dataset.sec=k;kids.push(b)})
-  $('#doc').replaceChildren(...kids)
+  cache=next;S.blocks.forEach((b,i)=>b.el.dataset.i=i);S.secs=sections(S.blocks)
+  $('#doc').replaceChildren(...S.blocks.map(b=>b.el))
   $('#ed .name').textContent=meta(S.blocks[0].src).title||S.name
   marks();scrollTo(0,y);math()
 }
 function math(){
   if(!/\$\$|\$[^$\n]+\$/.test(S.text))return
-  if(!window.MathJax){window.MathJax={tex:{inlineMath:[['$','$']]},options:{ignoreHtmlClass:'chk|side|memos'}};document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'}))}
+  if(!window.MathJax){window.MathJax={tex:{inlineMath:[['$','$']]},options:{ignoreHtmlClass:'side|memos'}};document.head.append(Object.assign(document.createElement('script'),{src:'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'}))}
   else MathJax.typesetPromise?.([$('#doc')])}
-const colorOf=i=>{const k=S.flags.filter(f=>f.i===i).map(f=>f.kind);return memosOf(S.blocks[i]).length||k.includes('err')?'red':k.includes('mine')?'blue':isOk(S.blocks[i])?'done':''}
-const strip=list=>`<div class="strip">${list.filter(i=>S.blocks[i].type!=='h').map(i=>{const b=S.blocks[i],hard=['code','table','math','html'].includes(b.type)
-  return`<i class="${b.type==='img'?'img':hard?'hard':''} ${colorOf(i)}" style="flex:${b.type==='img'||hard?2:Math.max(1,b.src.length/70).toFixed(1)} 0 0" data-i="${i}"></i>`}).join('')}</div>`
-function marks(){ // 글자는 그대로 두고 확인·메모·표시만 새로 그린다
-  analyse()
-  S.blocks.forEach((b,i)=>{const ok=isOk(b),c=$('.chk',b.el);c.setAttribute('aria-pressed',ok);c.setAttribute('aria-label',ok?'확인 취소':'확인함');c.title=(ok?'확인 취소':'확인함')+' (C)'
-    b.el.classList.toggle('cur',i===S.cur)
-    if(!$('.form',b.el))$('.memos',b.el).innerHTML=memosOf(b).map(m=>`<div class="memo"><p>${esc(m.text)}</p><button data-act="memo" data-id="${m.id}">고치기</button><button data-act="unmemo" data-id="${m.id}">지우기</button></div>`).join('')})
-  for(const b of $$('.secok')){const s=S.secs[b.dataset.sec],all=s.list.every(i=>isOk(S.blocks[i]));b.textContent=all?'이 절을 다시 볼게요':'이 절 모두 확인했어요'}
-  if(CSS.highlights)for(const c of['red','blue'])CSS.highlights.set(c,new Highlight(...S.flags.filter(f=>(f.kind==='mine')===(c==='blue')).flatMap(f=>f.ss.map(s=>rangeOf(s.el,s.a,s.z)))))
-  $('#rail').innerHTML=S.secs.map((s,k)=>`<button class="sec" data-i="${s.at}" data-sec="${k}">${esc(s.title)}${strip(s.list)}</button>`).join('')+'<p class="hint">높은 칸은 그림, 낮은 칸은 글입니다. 확인한 곳은 진해지고, 볼 것이 남은 곳은 색이 남습니다.</p>'
-  flow();panel();spy()
+function was(c,n){ // 바뀐 문단 밑에 이전 글을 보여 준다. 짧으면 바로, 길면 눌러서 편다
+  const b=S.blocks[c.i],back=t=>`<button class="lnk" data-act="back" data-n="${n}">${t}</button>`
+  if(!c.old)return`<div><span><b>새로 들어간 문단</b></span>${back('빼기')}</div>`
+  const t=c.old.type==='fm'?fields(c.old.src,b.src).map(f=>`${f[0]}: ${f[1]}`).join('\n')||'글 정보':plain(c.old.src),name=c.gone?'이 아래에서 빠진 문단':'이전'
+  return`<div>${t.length<=90?`<span><b>${name}</b>${esc(t)}</span>`:`<details><summary><b>${name}</b>${c.gone?'':'글 '}보기</summary><p>${esc(t.slice(0,1500))}</p></details>`}${back(c.gone?'다시 넣기':'되돌리기')}</div>`}
+function marks(){ // 글자는 그대로 두고 표시만 새로 그린다
+  const C=S.changes=changesOf(S,S.blocks),fresh=accepted(S)==null,hot=[],by=C.map((c,n)=>[c.i,was(c,n)])
+  S.blocks.forEach((b,i)=>{b.el.classList.toggle('new',C.some(c=>c.i===i&&!c.gone));const w=$('.was',b.el),html=by.filter(x=>x[0]===i).map(x=>x[1]).join('');if(w.dataset.h!==html){w.dataset.h=html;w.innerHTML=html}
+    if(!$('.form',b.el))$('.memos',b.el).innerHTML=memosOf(b).map(m=>`<div class="memo"><p>${esc(m.text)}</p><button class="lnk" data-act="memo" data-id="${m.id}">고치기</button><button class="lnk" data-act="unmemo" data-id="${m.id}">지우기</button></div>`).join('')})
+  for(const c of C)if(c.old&&!c.gone&&['p','list','quote'].includes(c.old.type)&&alike(c.old.src,S.blocks[c.i].src)>.45){ // 문단 안에서 달라진 낱말만 칠한다
+    const had=new Set(plain(c.old.src).split(/\s+/)),el=S.blocks[c.i].txt;for(const w of el.textContent.matchAll(/\S+/g))if(!had.has(w[0]))hot.push(rangeOf(el,w.index,w.index+w[0].length))}
+  if(window.Highlight)CSS.highlights.set('new',new Highlight(...hot))
+  const bad=S.lint.filter(l=>l.level==='ERROR'),lost=S.notes.memos.filter(m=>!S.blocks.some(b=>b.key===m.key))
+  $('#err').innerHTML=(bad.length?`<div class="err">이대로 올리면 깨집니다${bad.map(l=>`<button data-i="${Math.max(0,S.blocks.findIndex(b=>b.a<l.line&&l.line<=b.b))}">${esc(l.msg)}</button>`).join('')}</div>`:'')
+    +(lost.length?`<div class="err">맡긴 문단이 바뀌었습니다. 반영됐으면 눌러서 지워 주세요${lost.map(m=>`<button data-lost="${m.id}">${esc(m.text)}</button>`).join('')}</div>`:'')
+  $('#rail').innerHTML=S.secs.map(s=>{const t=s.list.map(i=>first(S.blocks[i])).find(Boolean);return`<button data-i="${s.at}"><b>${esc(s.title)}</b>${t?`<span>${esc(t)}</span>`:''}</button>`}).join('')
+  $('#hand').textContent=`Claude에게 맡긴 것 ${S.notes.memos.length}`;$('#hand').hidden=!S.notes.memos.length
+  $('#hop').textContent=`바뀐 곳 ${C.length}`;$('#hop').hidden=!C.length
+  const open=fresh||C.length,next=nextPost();$('#done').textContent=open?'다 읽었어요':'다음 글';$('#done').hidden=!open&&!next;$('#done').onclick=open?finish:()=>location.hash=link(next)
+  spy()
 }
-function flow(){
-  const m=meta(S.blocks[0].src)
-  $('#flow').innerHTML=`<h1 style="font-size:32px;line-height:1.25;letter-spacing:-.02em">${esc(m.title)}</h1><p style="color:var(--soft);margin:6px 0 28px">${esc(m.subtitle)}</p>`+S.secs.map((s,k)=>{
-    const ss=s.list.flatMap(i=>sentences(S.blocks[i]).map(x=>({...x,i}))),im=s.list.flatMap(i=>$$('.txt img',S.blocks[i].el).map(g=>({u:g.src,alt:g.alt,i})))
-    const line=x=>`<button class="line" data-i="${x.i}">${esc(x.t)}</button>`,mid=ss.length-2,n=s.list.reduce((a,i)=>a+memosOf(S.blocks[i]).length,0)
-    return`<section class="fsec"><div class="top"><h2><button data-i="${s.at}">${esc(s.title)}</button></h2><span class="cnt">${[ss.length&&`문장 ${ss.length}`,im.length&&`그림 ${im.length}`,n&&`메모 ${n}`].filter(Boolean).join(' · ')}</span>
-      <span><button class="mv" data-mv="-1" data-sec="${k}" aria-label="위로 옮기기" title="위로 옮기기">↑</button><button class="mv" data-mv="1" data-sec="${k}" aria-label="아래로 옮기기" title="아래로 옮기기">↓</button></span></div>
-      <div>${ss.length?line(ss[0]):'<span class="gap">문장이 없는 절입니다</span>'}${mid>0?`<span class="gap">문장 ${mid}개</span>`:''}${ss.length>1?line(ss.at(-1)):''}</div>
-      <div class="thumbs">${im.slice(0,im.length===4?4:3).map(g=>`<button data-i="${g.i}"><img src="${esc(g.u)}" alt="${esc(g.alt)}" loading="lazy"></button>`).join('')}${im.length>4?`<span>그 밖에 ${im.length-3}장</span>`:''}</div></section>`}).join('')
-}
-function panel(){
-  const body=S.blocks.filter(b=>b.type!=='fm'),done=body.filter(isOk).length,by=k=>S.flags.filter(f=>f.kind===k),memos=S.notes.memos
-  const item=(i,q,why)=>`<li><button data-i="${i}">${q?`<span class="q">${esc(q)}</span>`:''}${why?`<small>${esc(why)}</small>`:''}</button></li>`
-  const group=(cls,name,note,li)=>li.length?`<h3 class="${cls}"><span>${name}</span><span>${li.length}</span></h3>${note?`<p>${note}</p>`:''}<ul>${li.join('')}</ul>`:''
-  const p=posts.find(p=>p.w===S.w&&p.name===S.name),[,y,mo,d,slug]=S.name.match(/^(\d+)-(\d+)-(\d+)-(.+)\.md$/)||[]
-  $('#panel').innerHTML=`<h2>${done===body.length?'모두 확인했습니다':`${body.length}곳 중 ${done}곳 확인`}</h2><div class="prog"><i style="width:${done/body.length*100}%"></i></div><small>${esc(S.branch)}${p&&!p.draft?` · <a target="_blank" rel="noopener" href="https://bbie-6772.github.io/${esc(meta(S.blocks[0].src).category.toLowerCase())}/${y}/${mo}/${d}/${esc(slug)}.html">블로그에서 보기</a>`:' · 게시 전'}</small>`
-    +group('r','이대로 올리면 깨지는 곳','',by('err').map(f=>item(f.i,f.q,f.why)))
-    +group('r','메모','',memos.map(m=>{const i=S.blocks.findIndex(b=>b.key===m.key);return i>=0?item(i,m.text,m.quote):`<li><button data-lost="${m.id}"><span class="q">${esc(m.text)}</span><small>본문이 바뀐 문단입니다. 반영됐으면 눌러서 지우세요. "${esc(m.quote)}"</small></button></li>`}))
-    +group('b','내가 한 말이 맞나요','생각이나 느낌을 적은 문장입니다. 맞으면 문단 왼쪽 동그라미를 누르세요.',by('mine').map(f=>item(f.i,f.q,f.why)))
-    +group('','다듬어 볼 문장','',by('style').map(f=>item(f.i,f.q,f.why)))
-    +'<p class="hint" style="margin-inline:0">글자를 누르면 바로 고칠 수 있습니다. 키보드로는 J·K 이동, C 확인, M 메모, E 고치기입니다.</p>'
-  $('#see').textContent=`볼 것 ${S.flags.length+memos.length}`
-}
-function spy(){const hs=S.secs.map(s=>S.blocks[s.at].el);let k=0;if(S.tab==='doc')hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<160)k=i});$$('#rail .sec').forEach((b,i)=>b.classList.toggle('on',S.tab==='doc'&&i===k))}
-function tab(t){S.tab=t;localStorage.reviewTab=t;$('#flow').hidden=t!=='flow';$('#doc').hidden=t!=='doc';$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));spy()}
-function jump(i){tab('doc');S.cur=i;marks();const el=S.blocks[i].el;el.scrollIntoView({block:el.offsetHeight>innerHeight*.7?'start':'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');$('#panel').classList.remove('open')}
+function finish(){
+  S.undo.push({text:S.text,notes:structuredClone(S.notes)});S.notes.read=S.text;marks();saveNotes()
+  toast('다 읽은 글로 표시했습니다. 나중에 바뀌면 바뀐 곳만 다시 보여 드립니다','되돌리기',undo)}
+function hop(){const C=S.changes,y=c=>S.blocks[c.i].el.getBoundingClientRect().top;const c=C.find(c=>c!==S.hopped&&y(c)>innerHeight*.5)||C.find(c=>c!==S.hopped&&y(c)>90)||C[0];S.hopped=c;jump(c.i)}
+function spy(){let k=0;S.secs.forEach((s,i)=>{if(S.blocks[s.at].el.getBoundingClientRect().top<160)k=i});$$('#rail button').forEach((b,i)=>b.classList.toggle('on',i===k))}
+function jump(i){const el=S.blocks[i].el;el.scrollIntoView({block:el.offsetHeight>innerHeight*.6?'start':'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');$('#rail').classList.remove('open')}
 
 /* ---------- 저장 ---------- */
 let chain=Promise.resolve()
-function change(text,keep){if(keep!==false)S.undo.push({text:S.text});S.text=text;render();save()}
-function save(){
+const count=(t,s)=>s?t.split(s).length-1:0
+// 고친 줄 범위만 바꾼다. 나머지 줄은 한 글자도 건드리지 않는다
+function patch(a,b,text,memoFrom){
+  const L=S.text.split('\n'),had=new Set(S.blocks.map(x=>x.key)),end=text===''&&L[b]===''?b+1:b,from=L.slice(a,end).join('\n')
+  const mine=new Set(S.changes.filter(x=>x.old&&!x.gone&&S.blocks[x.i].a>=a&&S.blocks[x.i].b<=b).map(x=>x.old.key)),read=accepted(S)
+  S.undo.push({text:S.text,notes:structuredClone(S.notes)})
+  text===''?L.splice(a,end-a):L.splice(a,b-a,...text.split('\n'));S.text=L.join('\n')
+  const B=S.blocks=parse(S.text),is=new Set(B.map(x=>x.key));for(const k of had)if(!is.has(k))mine.add(k);for(const k of is)if(!had.has(k))mine.add(k)
+  if(memoFrom){const to=B.find(x=>x.a===a);if(to)S.notes.memos.forEach(m=>{if(m.key===memoFrom)m.key=to.key})}
+  if(read!=null)S.notes.read=without(S.text,B,compare(parse(read),B).filter(c=>!mine.has(c.gone?c.old.key:B[c.i].key))) // 방금 내가 고친 문단은 받아들인 것으로 친다
+  render();save({from,to:text});saveNotes()
+}
+function save(edit){
   const P=S;P.busy=(P.busy||0)+1;status('저장 중')
+  const send=async()=>{const d=await api('/api/post',{w:P.w,name:P.name,text:P.text,hash:P.hash});P.hash=d.hash;P.lint=d.lint;P.failed=false}
   chain=chain.then(async()=>{
-    try{const d=await api('/api/post',{w:P.w,name:P.name,text:P.text,hash:P.hash});P.hash=d.hash;P.lint=d.lint;P.failed=false
-      if(S===P){status('저장됨');if(!S.edit)marks()}}
-    catch(e){P.failed=true;if(S===P)e.code===409?($('#conflict').hidden=false,status('저장 안 됨',1)):status('저장하지 못했습니다. 편집기가 꺼졌는지 확인해 주세요',1)}
+    try{
+      try{await send()}
+      catch(e){ // 그사이 Claude가 다른 문단을 고쳤으면 그 글 위에 내 수정만 얹는다
+        if(e.code!==409||!edit)throw e
+        const d=await post(P);if(count(d.text,edit.from)!==1)throw e
+        P.text=d.text.replace(edit.from,()=>edit.to);P.hash=d.hash;await send();if(S===P){P.undo=[];render();toast('Claude가 다른 문단을 고치고 있어서, 두 수정을 모두 살렸습니다')}}
+      if(S===P){where();if(!S.edit)marks()}}
+    catch(e){P.failed=true;if(S===P)e.code===409?($('#conflict').hidden=false,status('저장 안 됨',1)):status('저장하지 못했습니다. 편집기 창(review.cmd)이 켜져 있는지 확인해 주세요',1)}
     P.busy--})
 }
 function saveNotes(){
-  const P=S,keys=new Set(S.blocks.map(b=>b.key));P.notes.ok=[...new Set(P.notes.ok)].filter(k=>keys.has(k));marks();P.nbusy=(P.nbusy||0)+1
-  chain=chain.then(()=>api('/api/notes',{w:P.w,name:P.name,notes:P.notes})).catch(()=>status('메모를 저장하지 못했습니다. 편집기가 꺼졌는지 확인해 주세요',1)).then(()=>P.nbusy--)
+  const P=S;marks();P.nbusy=(P.nbusy||0)+1
+  chain=chain.then(()=>api('/api/notes',{w:P.w,name:P.name,notes:P.notes})).then(()=>{const p=posts.find(p=>p.w===P.w&&p.name===P.name);if(p)Object.assign(p,{draft:P.text!==P.base,text:P.text,base:P.base,notes:P.notes})})
+    .catch(()=>status('저장하지 못했습니다. 편집기 창(review.cmd)이 켜져 있는지 확인해 주세요',1)).then(()=>P.nbusy--)
 }
-const undo=()=>{if(!S.undo.length)return toast('되돌릴 것이 없습니다');const u=S.undo.pop();if(u.to)carry(u.to,u.from);change(u.text,false);if(u.to)saveNotes();toast('되돌렸습니다')}
-// 문단을 고치면 내용으로 만든 열쇠가 바뀌므로 확인 표시와 메모를 새 열쇠로 옮긴다
-function carry(from,to){if(S.notes.ok.includes(from))S.notes.ok.push(to);S.notes.memos.forEach(m=>{if(m.key===from)m.key=to})}
+const undo=()=>{if(!S.undo.length)return toast('되돌릴 것이 없습니다');const u=S.undo.pop(),has=new Set(S.notes.memos.map(m=>m.id));S.text=u.text;S.notes={...u.notes,memos:[...u.notes.memos.filter(m=>has.has(m.id)),...S.notes.memos.filter(m=>!u.notes.memos.some(o=>o.id===m.id))]};render();save();saveNotes();toast('되돌렸습니다')}
 async function reload(quiet){
-  const P=S,d=await api(`/api/post?w=${encodeURIComponent(P.w)}&name=${encodeURIComponent(P.name)}`);if(S!==P||(quiet&&(S.edit||S.busy||S.nbusy)))return
-  const moved=d.hash!==P.hash
-  if(moved){P.undo.push({text:P.text});Object.assign(P,{text:d.text,hash:d.hash,lint:d.lint,notes:d.notes});render();if(quiet)toast('다른 곳에서 고친 내용을 불러왔습니다')}
+  const P=S,d=await post(P);if(S!==P||(quiet&&(S.edit||S.busy||S.nbusy)))return
+  if(d.hash!==P.hash){ // 되돌리기 기록은 옛 글 전체라서 비운다. 남겨 두면 Claude가 고친 것까지 되돌아간다
+    const had=new Set(S.blocks.map(b=>b.key));Object.assign(P,{text:d.text,hash:d.hash,lint:d.lint,notes:d.notes,base:d.base,undo:[]});render();where()
+    const more=S.changes.filter(c=>c.gone||!had.has(S.blocks[c.i].key)),n=more.length;if(quiet)toast(n?`방금 밖에서 ${n}곳이 바뀌었습니다`:'바뀐 글을 불러왔습니다',n?'보기':'',()=>jump(more[0].i))}
   else if(JSON.stringify(d.notes)!==JSON.stringify(P.notes)&&!$('.form')){P.notes=d.notes;marks()}
-  if(quiet&&$('#status').textContent.startsWith('편집기'))status('')
+  if(quiet&&$('#status').classList.contains('bad'))where()
 }
-setInterval(()=>{if(S&&!document.hidden&&!S.edit&&!S.busy&&!S.nbusy&&!S.failed)reload(true).catch(()=>status('편집기 서버와 연결이 끊겼습니다',1))},2500)
+setInterval(()=>{if(S&&!document.hidden&&!S.edit&&!S.busy&&!S.nbusy&&!S.failed)reload(true).catch(()=>status('편집기가 꺼졌습니다. scripts 폴더의 review.cmd를 다시 켜 주세요',1))},2500)
 
-/* ---------- 고치기와 메모 ---------- */
+/* ---------- 고치기와 맡기기 ---------- */
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}
 function edit(i,e){
   const b=S.blocks[i],box=document.createElement('div');let at=b.src.length
   // 누른 글자 근처에 커서를 둔다
   const p=e&&document.caretPositionFromPoint?.(e.clientX,e.clientY)
   if(p?.offsetNode?.nodeType===3&&b.txt.contains(p.offsetNode)){const s=p.offsetNode.data,a=Math.max(0,p.offset-12),k=b.src.indexOf(s.slice(a,p.offset));if(k>=0&&p.offset>a)at=k+p.offset-a}
-  box.className='edit';box.innerHTML='<textarea aria-label="문단 고치기" spellcheck="false"></textarea><div class="acts"><button class="btn main" data-act="save">저장</button><button class="btn" data-act="cancel">취소</button><span>다른 곳을 눌러도 저장됩니다. Esc는 취소, 빈 줄을 넣으면 문단이 나뉩니다.</span></div>'
-  const t=$('textarea',box);t.value=b.src;b.txt.hidden=true;b.txt.after(box);S.cur=i;S.edit={i,box,el:b.el};marks();grow(t);t.oninput=()=>grow(t);t.focus({preventScroll:true});t.setSelectionRange(at,at)
+  box.className='edit';box.innerHTML='<textarea aria-label="문단 고치기" spellcheck="false"></textarea><div class="acts"><button class="btn main" data-act="save">저장</button><button class="btn" data-act="cancel">취소</button><button class="btn" data-act="cut">문단 빼기</button><span>다른 곳을 눌러도 저장되고, Esc를 누르면 취소됩니다.</span></div>'
+  const t=$('textarea',box);t.value=b.src;b.txt.hidden=true;b.txt.after(box);S.edit={i,box,el:b.el};grow(t);t.oninput=()=>grow(t);t.focus({preventScroll:true})
+  t.setSelectionRange(at,at)
 }
 function closeEdit(){const b=S.blocks[S.edit.i];S.edit.box.remove();b.txt.hidden=false;S.edit=null;return b}
-function commit(){
+function commit(cut){
   if(!S.edit)return
-  const v=$('textarea',S.edit.box).value.replace(/^\n+|\s+$/g,''),i=S.edit.i,b=closeEdit();if(v===b.src.trimEnd())return
+  const v=cut?'':$('textarea',S.edit.box).value.replace(/^\n+|\s+$/g,''),b=closeEdit();if(v===b.src.trimEnd())return
   if(b.type==='fm'&&!/^---\n[\s\S]*\n---$/.test(v))return toast('맨 위 정보는 --- 두 줄 사이에 있어야 해서 저장하지 않았습니다')
-  const L=S.text.split('\n');v?L.splice(b.a,b.b-b.a,...v.split('\n')):L.splice(b.a,b.b-b.a+(L[b.b]===''?1:0))
-  change(L.join('\n'))
-  const n=S.blocks[i];if(v&&n){Object.assign(S.undo.at(-1),{from:b.key,to:n.key});carry(b.key,n.key);saveNotes()}
+  patch(b.a,b.b,v,b.key);if(!v)toast('문단을 뺐습니다','되돌리기',undo)
 }
 function memo(i,id){
   const b=S.blocks[i],had=S.notes.memos.find(m=>m.id===id);if($('.form',b.el))return $('.form textarea',b.el).focus()
-  const f=document.createElement('div');f.className='memo form';f.innerHTML='<textarea rows="2" aria-label="메모" placeholder="무엇이 걸리는지 적어 두세요"></textarea><div class="acts"><button class="btn main">메모 남기기</button><button class="btn">취소</button><span>Ctrl+Enter로 남기기</span></div>'
-  $('.memos',b.el).append(f);const t=$('textarea',f),[yes,no]=$$('button',f);t.value=had?.text||'';grow(t);t.oninput=()=>grow(t);t.focus()
+  const f=document.createElement('div');f.className='memo form';f.innerHTML='<textarea rows="2" aria-label="Claude에게 맡길 말" placeholder="어떻게 바꾸면 좋을지 적어 주세요"></textarea><div class="acts"><button class="btn main">맡기기</button><button class="btn">취소</button></div>'
+  $('.memos',b.el).append(f);jump(i);const t=$('textarea',f),[yes,no]=$$('button',f);t.value=had?.text||'';grow(t);t.oninput=()=>grow(t);t.focus({preventScroll:true})
   const close=()=>{f.remove();marks()}
   yes.onclick=()=>{const text=t.value.trim();if(!text)return t.focus();had?had.text=text:S.notes.memos.push({id:Date.now().toString(36),key:b.key,quote:(b.type==='fm'?'글 전체':b.txt.textContent.trim()||$('img',b.txt)?.alt||b.src).replace(/\s+/g,' ').slice(0,70),text});f.remove();saveNotes()}
   no.onclick=close;t.onkeydown=e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))yes.click()}
 }
-function dropMemo(id){const old=S.notes.memos;S.notes.memos=old.filter(m=>m.id!==id);saveNotes();toast('메모를 지웠습니다','되돌리기',()=>{S.notes.memos=old;saveNotes()})}
-const ok=i=>{const b=S.blocks[i];S.notes.ok=isOk(b)?S.notes.ok.filter(k=>k!==b.key):[...S.notes.ok,b.key];S.cur=i;saveNotes()}
-function moveSec(k,by){
-  const to=k+by;if(to<0||to>=S.secs.length)return toast(by<0?'이미 맨 앞입니다':'이미 맨 뒤입니다')
-  const L=S.text.split('\n'),at=S.secs.map(s=>S.blocks[s.at].a),part=at.map((a,i)=>L.slice(a,at[i+1]??L.length).join('\n').trimEnd());[part[k],part[to]]=[part[to],part[k]]
-  change(L.slice(0,at[0]).join('\n')+'\n'+part.join('\n\n')+'\n');toast(`"${S.secs[to].title}" 절을 옮겼습니다`,'되돌리기',undo)
-}
+function dropMemo(id){const old=S.notes.memos;S.notes.memos=old.filter(m=>m.id!==id);saveNotes();toast('맡긴 것을 지웠습니다','되돌리기',()=>{S.notes.memos=old;saveNotes()})}
 function hand(){
   const M=S.notes.memos.map(m=>({...m,b:S.blocks.find(b=>b.key===m.key)})).sort((a,b)=>(a.b?.a??1e9)-(b.b?.a??1e9))
-  if(!M.length)return toast('아직 메모가 없습니다. 본문에서 문단 오른쪽 말풍선을 누르면 메모를 남길 수 있습니다')
-  $('#give textarea').value=`_posts/${S.name} 검토 메모를 반영해 줘.\n폴더: ${S.folder} (${S.branch})\n\n`+M.map((m,n)=>`${n+1}. ${m.b?`${m.b.a+1}행`:'본문이 바뀐 문단'} "${m.quote}"\n   → ${m.text.replace(/\n/g,'\n     ')}`).join('\n\n');$('#give').showModal()
+  $('#give textarea').value=`_posts/${S.name} 에서 아래에 적은 곳만 고쳐 줘. 다른 문단과 편집기 파일(scripts/review.*)은 건드리지 마.\n폴더: ${S.folder} (${S.branch})\n\n`+M.map((m,n)=>`${n+1}. ${m.b?`${m.b.a+1}행`:'본문이 바뀐 문단'} "${m.quote}"\n   → ${m.text.replace(/\n/g,'\n     ')}`).join('\n\n');$('#give').showModal()
+}
+function back(c){ // 받아들였던 글로 되돌린다
+  const b=S.blocks[c.i]
+  if(c.gone){const L=S.text.split('\n'),at=S.blocks[c.at]?.a??L.length;patch(at,at+1,c.old.src+'\n\n'+(L[at]??''))}
+  else patch(b.a,b.b,c.old?c.old.src:'')
+  toast('이전 글로 되돌렸습니다','되돌리기 취소',undo)
 }
 
 /* ---------- 누르기 ---------- */
 document.addEventListener('click',e=>{if(S?.edit&&!S.edit.box.contains(e.target))commit()},true) // 다른 곳을 누르면 먼저 저장한다
 $('#doc').addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey)return
-  const sec=e.target.closest('.secok');if(sec){const keys=S.secs[sec.dataset.sec].list.map(i=>S.blocks[i].key),all=keys.every(k=>S.notes.ok.includes(k));S.notes.ok=all?S.notes.ok.filter(k=>!keys.includes(k)):[...S.notes.ok,...keys];return saveNotes()}
   const el=e.target.closest('.blk');if(!el)return
-  const i=+el.dataset.i,b=e.target.closest('[data-act]'),act=b?.dataset.act
-  if(act==='ok')return ok(i);if(act==='memo')return memo(i,b.dataset.id);if(act==='unmemo')return dropMemo(b.dataset.id);if(act==='save')return commit();if(act==='cancel')return closeEdit();if(act==='edit')return edit(i)
+  const i=+el.dataset.i,b=e.target.closest('[data-act]'),a=b?.dataset.act
+  if(a==='memo')return memo(i,b.dataset.id);if(a==='unmemo')return dropMemo(b.dataset.id);if(a==='save')return commit();if(a==='cut')return commit(true);if(a==='cancel')return closeEdit();if(a==='edit')return edit(i);if(a==='back')return back(S.changes[b.dataset.n])
   if(!e.target.closest('.txt'))return
   e.preventDefault();if(e.target.matches('.txt img')){$('#zoom img').src=e.target.src;return $('#zoom').showModal()}
   if(e.target.closest('video,summary')||!getSelection().isCollapsed)return
   edit(i,e)
 })
-for(const id of['#rail','#flow','#panel'])$(id).addEventListener('click',e=>{
-  const mv=e.target.closest('[data-mv]');if(mv)return moveSec(+mv.dataset.sec,+mv.dataset.mv)
-  const lost=e.target.closest('[data-lost]');if(lost)return dropMemo(lost.dataset.lost)
-  const t=e.target.closest('[data-i]');if(t&&S.blocks[t.dataset.i])jump(+t.dataset.i)})
-$$('[data-tab]').forEach(b=>b.onclick=()=>{tab(b.dataset.tab);scrollTo(0,0)})
-$('#undo').onclick=undo;$('#hand').onclick=hand;$('#back').onclick=()=>location.hash='';$('#see').onclick=()=>$('#panel').classList.toggle('open')
+$('#rail').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)jump(+t.dataset.i)})
+$('#err').addEventListener('click',e=>{const d=e.target.dataset;if(d.lost)dropMemo(d.lost);else if(d.i)jump(+d.i)})
+$('#undo').onclick=undo;$('#hop').onclick=hop;$('#hand').onclick=hand;$('#back').onclick=()=>location.hash='';$('#toc').onclick=()=>$('#rail').classList.toggle('open')
 $('#zoom').onclick=()=>$('#zoom').close();$('[data-close]').onclick=()=>$('#give').close()
 $('#copy').onclick=async()=>{const t=$('#give textarea');try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}$('#give').close();toast('복사했습니다')}
 $$('[data-c]').forEach(b=>b.onclick=async()=>{$('#conflict').hidden=true;S.failed=false
-  if(b.dataset.c==='theirs'){await reload();status('')}else{const d=await api(`/api/post?w=${encodeURIComponent(S.w)}&name=${encodeURIComponent(S.name)}`);S.hash=d.hash;save()}})
+  if(b.dataset.c==='theirs')await reload();else{S.hash=(await post()).hash;save()}})
 document.addEventListener('keydown',e=>{
   if(!S||$('dialog[open]'))return
   if(S.edit){if(e.key==='Escape')closeEdit();if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))commit();return}
-  if(e.target.matches('textarea,input,select'))return
-  if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();return undo()}
-  if(e.ctrlKey||e.metaKey||e.altKey)return
-  const c=e.code,i=S.cur??0 // 한글 입력 상태에서도 되도록 글자 대신 자판 위치로 본다
-  if(c==='KeyJ'||c==='KeyK')jump(Math.min(S.blocks.length-1,Math.max(0,S.cur==null?0:i+(c==='KeyJ'?1:-1))))
-  else if(S.tab==='doc'&&S.cur!=null&&['KeyC','KeyM','KeyE'].includes(c)){e.preventDefault();c==='KeyC'?ok(i):c==='KeyM'?memo(i):edit(i)}
+  if(!e.target.matches('textarea,input,select')&&(e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();undo()}
 })
 let tick;addEventListener('scroll',()=>{if(S&&!tick)tick=requestAnimationFrame(()=>{tick=0;if(S)spy()})},{passive:true})
 addEventListener('beforeunload',e=>{if(S?.edit)commit();if(S?.busy||S?.nbusy||S?.failed)e.preventDefault()})
 
 /* ---------- 글 목록 ---------- */
-const row=p=>`<a class="row" href="#/${encodeURIComponent(p.w)}/${encodeURIComponent(p.name)}"><time>${p.date}</time><span><b>${esc(p.title)}</b><small>${esc([p.category,p.subtitle].filter(Boolean).join(' · '))}</small></span><span class="st">${p.memos?`<b>메모 ${p.memos}</b> `:''}${p.ok?`확인 ${p.ok}곳`:''}</span></a>`
+const link=p=>`#/${encodeURIComponent(p.w)}/${encodeURIComponent(p.name)}`
+const row=(p,st)=>`<a class="row" href="${link(p)}"><time>${p.date}</time><span><b>${esc(p.title)}</b><small>${esc([p.category,p.subtitle].filter(Boolean).join(' · '))}</small></span><span class="st">${p.notes?.memos.length?`<i>맡긴 것 ${p.notes.memos.length}</i> `:''}${st||''}</span></a>`
+// 읽을 글은 시리즈 순서대로 오래된 것부터 둔다
+const unread=()=>posts.filter(p=>p.draft).reverse().map(p=>({p,B:parse(p.text)})).map(({p,B})=>({p,B,C:changesOf(p,B),fresh:accepted(p)==null})).filter(x=>x.fresh||x.C.length)
+const onlyTitle=x=>!x.fresh&&x.C.every(c=>c.old&&!c.gone&&['fm','h'].includes(c.old.type)&&c.old.type===x.B[c.i].type)
+const nextPost=()=>{const U=unread().filter(x=>!onlyTitle(x)&&x.p.name!==S.name);return(U.find(x=>x.p.name>S.name)||U[0])?.p}
 function home(){
-  const drafts=posts.filter(p=>p.draft),rest=posts.filter(p=>!p.draft),cats=[...new Set(posts.map(p=>p.category))]
+  const U=unread(),titles=U.filter(onlyTitle),read=U.filter(x=>!onlyTitle(x)),seen=posts.filter(p=>p.draft&&!U.some(x=>x.p===p)).reverse(),rest=posts.filter(p=>!p.draft),cats=[...new Set(rest.map(p=>p.category))]
   const f=JSON.parse(localStorage.reviewFind||'{"q":"","c":""}')
-  $('#home').innerHTML=`<h1>글 검토</h1>${drafts.length?`<h2>게시 전 ${drafts.length}편</h2><div class="big">${drafts.map(row).join('')}</div>`:'<p class="none">게시 전인 글이 없습니다. 아래 글은 모두 블로그에 올라가 있습니다.</p>'}
-    <div class="find"><input id="q" type="search" aria-label="글 찾기" placeholder="제목이나 부제로 찾기" value="${esc(f.q)}"><select id="c" aria-label="시리즈"><option value="">모든 시리즈</option>${cats.map(c=>`<option ${c===f.c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div id="rows"></div>`
+  const lines=x=>x.C.flatMap(c=>c.old.type==='fm'?fields(c.old.src,x.B[c.i].src):[['소제목',plain(c.old.src),plain(x.B[c.i].src)]]).map(([k,a,b])=>`<p>${k}: ${esc(a)} → <span>${esc(b)}</span></p>`).join('')
+  $('#home').innerHTML=`<h1>글 검토</h1><p class="lead">글을 읽다가 고칠 문단을 누르면 바로 고칠 수 있습니다. 끝까지 읽었으면 오른쪽 위 "다 읽었어요"를 누르세요.</p>
+    ${read.length?`<h2>읽을 글 ${read.length}편</h2>${read.map(x=>row(x.p,x.fresh?'처음 읽는 글':`바뀐 곳 ${x.C.length}`)).join('')}`:''}
+    ${titles.length?`<div class="top"><h2>제목과 소제목만 바뀐 글 ${titles.length}편</h2><button class="btn main" id="okall">모두 이대로 두기</button></div>${titles.map(x=>`<div class="ttl"><a href="${link(x.p)}">${esc(x.p.title)}</a>${lines(x)}</div>`).join('')}`:''}
+    ${U.length?'':'<p class="none">읽을 글이 없습니다.</p>'}
+    ${seen.length?`<h2>다 읽은 글 ${seen.length}편, 블로그에는 아직 안 올라감</h2>${seen.map(p=>row(p)).join('')}`:''}
+    <h2>블로그에 올라간 글</h2><div class="find"><input id="q" type="search" aria-label="글 찾기" placeholder="제목이나 부제로 찾기" value="${esc(f.q)}"><select id="c" aria-label="시리즈"><option value="">모든 시리즈</option>${cats.map(c=>`<option ${c===f.c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div id="rows"></div>`
+  if(titles.length)$('#okall').onclick=async()=>{
+    const put=async back=>{for(const{p}of titles)await api('/api/notes',{w:p.w,name:p.name,notes:{...p.notes,read:back?p.notes.read:p.text}});await route()}
+    try{await put();toast(`${titles.length}편을 이대로 두었습니다`,'되돌리기',()=>put(true))}catch{toast('저장하지 못했습니다. 편집기 창(review.cmd)이 켜져 있는지 확인해 주세요')}}
   const show=()=>{const q=$('#q').value.trim().toLowerCase(),c=$('#c').value;localStorage.reviewFind=JSON.stringify({q:$('#q').value,c})
-    const hit=rest.filter(p=>(!c||p.category===c)&&(!q||(p.title+p.subtitle+p.name).toLowerCase().includes(q)));$('#rows').innerHTML=hit.map(row).join('')||'<p class="none">찾는 글이 없습니다. 검색어나 시리즈를 바꿔 보세요.</p>'}
+    const hit=rest.filter(p=>(!c||p.category===c)&&(!q||(p.title+p.subtitle+p.name).toLowerCase().includes(q)));$('#rows').innerHTML=hit.map(p=>row(p)).join('')||'<p class="none">찾는 글이 없습니다. 검색어나 시리즈를 바꿔 보세요.</p>'}
   $('#q').oninput=$('#c').onchange=show;show()
 }
 async function route(){
@@ -432,11 +416,11 @@ async function route(){
   const[,w,name]=location.hash.split('/').map(decodeURIComponent)
   try{
     if(!name){S=null;posts=await api('/api/posts');home()}
-    else{const d=await api(`/api/post?w=${encodeURIComponent(w)}&name=${encodeURIComponent(name)}`);if(!posts.length)posts=await api('/api/posts')
-      S={w,name,...d,undo:[],cur:null,edit:null};cache=new Map;S.tab=localStorage.reviewTab||'flow';status('');$('#conflict').hidden=true;render();tab(S.tab);document.title=meta(S.blocks[0].src).title}
+    else{const d=await post({w,name});if(!posts.length)posts=await api('/api/posts')
+      S={w,name,...d,undo:[],edit:null};cache=new Map;$('#conflict').hidden=true;render();where();document.title=meta(S.blocks[0].src).title}
     if(!name)document.title='글 검토'
-    $('#home').hidden=!!name;$('#ed').hidden=!name;scrollTo(0,0)
-  }catch(e){$('#ed').hidden=true;$('#home').hidden=false;$('#home').innerHTML=`<h1>글을 열지 못했습니다</h1><p class="none">${esc(e.message)}</p><p class="none"><a href="#">글 목록으로 돌아가기</a></p>`}
+    $('#home').hidden=!!name;$('#ed').hidden=!name;scrollTo(0,0);if(S)spy()
+  }catch(e){S=null;$('#ed').hidden=true;$('#home').hidden=false;$('#home').innerHTML=`<h1>글을 열지 못했습니다</h1><p class="none">${esc(e.message)}</p><p class="none"><a href="#">글 목록으로 돌아가기</a></p>`}
 }
 addEventListener('hashchange',route)
 if(window.marked)route();else{$('#home').hidden=false;$('#home').innerHTML='<h1>인터넷 연결이 필요합니다</h1><p class="none">글을 그리는 라이브러리를 받지 못했습니다. 연결한 뒤 새로고침해 주세요.</p>'}

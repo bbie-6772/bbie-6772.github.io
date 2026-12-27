@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""글 검토 편집기 — _posts의 글을 브라우저에서 읽고 고친다.
+"""글 검토 편집기 — _posts의 글을 브라우저에서 읽고 고친다. Claude 없이 혼자 돈다.
 
-    python scripts/review.py             # 브라우저가 열린다
+    scripts/review.cmd 더블클릭          # 브라우저가 열린다
     python scripts/review.py --no-open   # 서버만 띄운다
 
 이 컴퓨터에서만 열린다(127.0.0.1). 고친 글은 _posts 파일에 바로 저장되고 커밋은 하지 않는다.
-확인 표시와 메모는 저장소 루트의 .review/notes.json에 남는다(git과 Jekyll 모두 무시한다).
+"다 읽었어요"를 누르면 그때 읽은 글을 기억하고, 그 뒤에 이 편집기 밖에서 바뀐 문단만 다시 보여 준다.
+읽은 글과 맡긴 메모는 저장소 루트의 .review/notes.json에 남는다(git과 Jekyll 모두 무시한다).
 """
 import hashlib
 import importlib.util
@@ -56,10 +57,14 @@ def folders():
     return _folders(int(time.time() // 10))
 
 
-def unpublished(folder):
-    """배포 브랜치에서 갈라진 뒤 바뀐 글. 커밋 전이거나 푸시 전인 것도 들어간다."""
+def published(folder):
+    """블로그에 올라가 있는 커밋. 워크트리라면 배포 브랜치에서 갈라진 지점이다."""
     live = git(folder, "symbolic-ref", "--short", "refs/remotes/origin/HEAD") or "HEAD"
-    base = git(folder, "merge-base", "HEAD", live) or "HEAD"
+    return git(folder, "merge-base", "HEAD", live) or "HEAD"
+
+
+def unpublished(folder, base):
+    """블로그에 올라간 뒤 바뀐 글. 커밋 전이거나 푸시 전인 것도 들어간다."""
     names = git(folder, "diff", "--name-only", base, "--", "_posts").split("\n")
     names += git(folder, "ls-files", "-o", "--exclude-standard", "--", "_posts").split("\n")
     return {os.path.basename(n) for n in names if n.endswith(".md")}
@@ -81,19 +86,53 @@ def load_notes():
         return {}
 
 
+def published_texts(folder, base, names):
+    """블로그에 올라가 있는 글의 내용. 아직 없는 글은 None이다. git을 한 번만 실행한다."""
+    ask = "".join(f"{base}:_posts/{n}\n" for n in names).encode("utf-8")
+    raw = subprocess.run(["git", "cat-file", "--batch"], cwd=folder, input=ask, capture_output=True).stdout
+    out = {}
+    for n in names:
+        head, _, raw = raw.partition(b"\n")
+        if head.endswith(b" missing"):
+            out[n] = None
+        else:
+            size = int(head.split()[-1])
+            out[n], raw = plain(raw[:size]), raw[size + 1:]
+    return out
+
+
+def plain(raw):
+    """화면에서는 줄바꿈을 \\n으로만 다룬다."""
+    return raw.decode("utf-8").replace("\r\n", "\n")
+
+
+# read: 저자가 마지막으로 받아들인 글, base: 그때 블로그에 있던 글의 지문, memos: Claude에게 맡긴 것
+def note_of(notes, name, base):
+    note = notes.get(name, {})
+    # 그 뒤에 블로그에 새로 올렸으면 올린 글이 기준이다
+    return {"read": note.get("read") if note.get("base") == stamp(base) else None, "memos": note.get("memos", [])}
+
+
+def stamp(text):
+    return "" if text is None else digest(text.encode("utf-8"))
+
+
 def list_posts():
     notes, out = load_notes(), []
     for w, (folder, branch) in folders().items():
-        draft = unpublished(folder)
+        base = published(folder)
+        draft = unpublished(folder, base)
+        live = published_texts(folder, base, sorted(draft))
         for p in (folder / "_posts").glob("*.md"):
             if w != "_" and p.name not in draft:
                 continue
-            fm = front_matter(p.read_text(encoding="utf-8"))
-            note = notes.get(p.name, {})
+            text = plain(p.read_bytes())
+            fm = front_matter(text)
             out.append({"w": w, "branch": branch, "name": p.name, "draft": p.name in draft,
                         "title": fm.get("title") or p.stem, "subtitle": fm.get("subtitle") or "",
-                        "category": fm.get("categories") or "분류 없음", "date": p.name[:10],
-                        "ok": len(note.get("ok", [])), "memos": len(note.get("memos", []))})
+                        "category": fm.get("categories") or "분류 없음", "date": p.name[:10]})
+            if p.name in draft:
+                out[-1] |= {"text": text, "base": live[p.name], "notes": note_of(notes, p.name, live[p.name])}
     return sorted(out, key=lambda x: x["name"], reverse=True)
 
 
@@ -112,17 +151,20 @@ def digest(raw):
 def read_post(w, name):
     folder, branch, path = locate(w, name)
     raw = path.read_bytes()
+    base = published_texts(folder, published(folder), [name])[name]
     lint = [{"level": lv, "line": n, "msg": m} for lv, n, m in post_lint.lint(str(path), str(folder))]
-    return {"text": raw.decode("utf-8"), "hash": digest(raw), "lint": lint, "branch": branch,
-            "folder": str(folder),
-            "notes": load_notes().get(name, {"ok": [], "memos": []})}
+    return {"text": plain(raw), "hash": digest(raw), "lint": lint, "base": base,
+            "branch": branch, "folder": str(folder), "notes": note_of(load_notes(), name, base)}
 
 
 def save_post(w, name, text, base):
     _, _, path = locate(w, name)
     with LOCK:
-        if digest(path.read_bytes()) != base:
-            return None  # 연 뒤에 다른 곳(VS Code, 클로드)에서 바뀌었다
+        raw = path.read_bytes()
+        if digest(raw) != base:
+            return None  # 연 뒤에 다른 곳(VS Code, Claude)에서 바뀌었다
+        if b"\r\n" in raw:
+            text = text.replace("\n", "\r\n")  # 파일이 쓰던 줄바꿈으로 돌린다
         tmp = path.with_name(path.name + ".tmp")
         tmp.write_bytes(text.encode("utf-8"))
         os.replace(tmp, path)
@@ -130,12 +172,11 @@ def save_post(w, name, text, base):
 
 
 def save_notes(w, name, note):
-    locate(w, name)
+    folder = locate(w, name)[0]
+    base = published_texts(folder, published(folder), [name])[name]
     with LOCK:
         notes = load_notes()
-        notes[name] = {"ok": note["ok"], "memos": note["memos"]}
-        if not note["ok"] and not note["memos"]:
-            del notes[name]
+        notes[name] = {"read": note["read"], "base": stamp(base), "memos": note["memos"]}
         path = notes_path()
         path.parent.mkdir(exist_ok=True)
         tmp = path.with_suffix(".tmp")
@@ -214,7 +255,7 @@ def main():
         server = Server(("127.0.0.1", PORT), Handler)
     except OSError:
         server = None
-    print(f"글 검토 편집기: {url}" + ("  (끄려면 Ctrl+C)" if server else "  (이미 켜져 있습니다)"), flush=True)
+    print(f"글 검토 편집기: {url}" + ("  (이 창을 닫으면 꺼집니다)" if server else "  (이미 켜져 있습니다)"), flush=True)
     if "--no-open" not in sys.argv:
         webbrowser.open(url)
     if server:
